@@ -513,3 +513,4 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 .advent .missions .soon > div { border-style: dashed; }
 .advent .missions .soon b { background: #777; }
 @media (max-width: 640px) { .advent .missions { grid-template-columns: 1fr; } }
+.advent .missions em.meter { display: block; margin-top: 4px; font-style: normal; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.75; }
