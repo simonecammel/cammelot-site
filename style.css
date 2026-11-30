@@ -502,3 +502,13 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 /* four case cards on the home page: two by two rather than three and one */
 @media (min-width: 52rem) { #how-it-plays .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #how-it-plays .cases + .small { margin-top: 1rem; }
+
+/* Advent calendar on the home page (December 2026) */
+.advent .doors { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; max-width: 760px; }
+.advent .doors li > * { display: grid; place-items: center; align-content: center; min-height: 64px; border: 3px solid currentColor; text-decoration: none; }
+.advent .doors b { font: 400 1.6rem/1 "VT323", monospace; }
+.advent .doors small { font-size: 0.72rem; }
+.advent .doors a { background: #c0392b; color: #fff; border-color: #7a1f14; }
+.advent .doors a:hover, .advent .doors a:focus-visible { background: #a02e22; }
+.advent .doors span { opacity: 0.5; }
+@media (max-width: 640px) { .advent .doors { grid-template-columns: repeat(5, 1fr); } }
