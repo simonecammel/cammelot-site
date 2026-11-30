@@ -503,12 +503,13 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 @media (min-width: 52rem) { #how-it-plays .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #how-it-plays .cases + .small { margin-top: 1rem; }
 
-/* Advent calendar on the home page (December 2026) */
-.advent .doors { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; max-width: 760px; }
-.advent .doors li > * { display: grid; place-items: center; align-content: center; min-height: 64px; border: 3px solid currentColor; text-decoration: none; }
-.advent .doors b { font: 400 1.6rem/1 "VT323", monospace; }
-.advent .doors small { font-size: 0.72rem; }
-.advent .doors a { background: #c0392b; color: #fff; border-color: #7a1f14; }
-.advent .doors a:hover, .advent .doors a:focus-visible { background: #a02e22; }
-.advent .doors span { opacity: 0.5; }
-@media (max-width: 640px) { .advent .doors { grid-template-columns: repeat(5, 1fr); } }
+/* The ten missions on the home page (December 2026) */
+.advent .missions { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.advent .missions li > * { display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 10px 12px; border: 3px solid currentColor; text-decoration: none; color: inherit; box-sizing: border-box; }
+.advent .missions b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; background: #c0392b; color: #fff; font: 400 1.5rem/1 "VT323", monospace; }
+.advent .missions strong { display: block; }
+.advent .missions a:hover, .advent .missions a:focus-visible { background: #fff3d6; }
+.advent .missions .soon { opacity: 0.6; }
+.advent .missions .soon > div { border-style: dashed; }
+.advent .missions .soon b { background: #777; }
+@media (max-width: 640px) { .advent .missions { grid-template-columns: 1fr; } }
