@@ -548,3 +548,5 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 .towns .used { margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
 .towns .q { font-weight: 700; }
 .towns .go { margin-top: 0.4rem; font-weight: 700; text-decoration: underline; }
+
+#found .findings { grid-template-columns: 1fr; max-width: 46rem; }
