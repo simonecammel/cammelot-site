@@ -155,20 +155,29 @@
   <p>For each town the computer plays a few fixed plans in many simulated copies. A result below is the average over those copies, together with how often the plan went the other way. A player plays one of them.</p>
 </section>
 
-<section class="band" id="found" aria-labelledby="found-title">
+<section class="prose" id="found" aria-labelledby="found-title">
   <h2 id="found-title">Results so far</h2>
-  <div class="findings">
-    <article class="finding">
-      <p class="chip-row"><a class="chip sim" href="game/#ai-tools">Simulated</a></p>
-      <h3>In the game, the record link cut the number of people who waited too long more than any AI tool on its own</h3>
-      <p class="fig"><span class="ghostnum"><span data-drp="waitingRoom.nothing">12,105</span></span> <span class="arrow" aria-hidden="true">›</span> <span class="bignum"><span data-drp="waitingRoom.record">6,109</span></span></p>
-      <p>In the game's busiest town, played sixty times for ten years each, a resident's wait for the hospital went past the agreed limit <span data-drp="waitingRoom.nothing">12,105</span> times with nothing done (one person can count more than once), and <span data-drp="waitingRoom.scribe">12,124</span> times with an AI scribe alone. With the record link it was <span data-drp="waitingRoom.record">6,109</span>, and <span data-drp="waitingRoom.sched">1,743</span> with the record and the scheduling agent. These are game figures from effects I picked. <a href="game/#ai-tools">How I counted</a></p>
-    </article>
-  </div>
+  <p>These results come from the computer playing the game, not from people playing it. The computer was given a few fixed plans, for example to buy the AI scribe on the first day and do nothing else, and it played each plan in many copies of a town that differ only in chance. Two sets of runs are reported here.</p>
+  <h3>Ten years in the busiest town</h3>
+  <p>The free-play town with the full waiting room was played sixty times for ten years with each plan. The table gives how often a resident's wait for the hospital went past the agreed limit, as the mean of those sixty runs. One person can count more than once in ten years.</p>
 </section>
-
+<div class="table-wrap" tabindex="0" role="region" aria-label="Waits past the agreed limit by plan">
+  <table>
+    <caption><a class="chip sim" href="game/#ai-tools">Simulated</a> Waits for the hospital past the agreed limit in ten years, among all 5,000 residents, mean of 60 runs per plan.</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Waits past the limit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nothing done (Ghost Cammelot)</th><td class="num"><span data-drp="waitingRoom.nothing">12,105</span></td></tr>
+      <tr><th scope="row">AI scribe only</th><td class="num"><span data-drp="waitingRoom.scribe">12,124</span></td></tr>
+      <tr><th scope="row">Record link only</th><td class="num"><span data-drp="waitingRoom.record">6,109</span></td></tr>
+      <tr><th scope="row">Record link and triage agent</th><td class="num"><span data-drp="waitingRoom.recTriage">7,230</span></td></tr>
+      <tr><th scope="row">Record link and scheduling agent</th><td class="num"><span data-drp="waitingRoom.sched">1,743</span></td></tr>
+    </tbody>
+  </table>
+</div>
 <section class="prose" id="results-cases" aria-labelledby="results-cases-title">
-  <h3 id="results-cases-title">By case</h3>
+  <p><strong>In the game, the record link cut the number of people who waited too long more than any AI tool on its own.</strong> The scribe alone left slightly more waits than doing nothing, because the GPs refer the extra people they see to the same hospital. These are game figures from effects I picked, and the <a href="game/#ai-tools">game page</a> describes how they were counted and what remains of them with weaker effects.</p>
+  <h3 id="results-cases-title">One change at a time in each case</h3>
+  <p>Each of the four cases was also played by the computer in a set of simulated towns, with a few fixed plans per case. Case 1 was played in 30 towns with one change on the first day.</p>
   <ul>
     <li><strong>The scribe</strong> on its own shortens the wait for the GP and does nothing for the hospital list. The GPs see more people and refer the extra ones to the same hospital, so in case 1 that list gets longer. That the extra patients are referred as often as the others is my assumption.</li>
   </ul>

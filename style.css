@@ -550,3 +550,4 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 .towns .go { margin-top: 0.4rem; font-weight: 700; text-decoration: underline; }
 
 #found .findings { grid-template-columns: 1fr; max-width: 46rem; }
+#found + .table-wrap { max-width: 46rem; }
