@@ -537,3 +537,13 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 .playgrid { display: grid; gap: 1.5rem 3rem; align-items: start; }
 @media (min-width: 62rem) { .playgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); } }
 .cases-h { margin: 2.5rem 0 1rem; }
+
+/* 1 Dec 2026: the four cases as compact rows under the missions */
+.towns { list-style: none; margin: 1rem 0 0.75rem; padding: 0; display: grid; gap: 0.75rem; }
+@media (min-width: 52rem) { .towns { grid-template-columns: 1fr 1fr; } }
+.towns a { display: block; height: 100%; box-sizing: border-box; padding: 0.8rem 1rem 0.9rem; background: var(--panel); border: 3px solid var(--wood-dark); color: var(--ink); text-decoration: none; }
+.towns a:hover, .towns a:focus-visible { background: #fffaf0; }
+.towns .kicker, .towns strong, .towns .q, .towns .used, .towns .go { display: block; }
+.towns strong { font: 400 1.35rem/1.2 var(--display); margin: 0.15rem 0 0.25rem; }
+.towns .used { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.towns .go { margin-top: 0.4rem; font-weight: 700; text-decoration: underline; }

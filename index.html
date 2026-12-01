@@ -41,8 +41,8 @@
       <!-- Headline chosen by the owner, 12 Nov 2026. -->
       <h1 id="hero-title">Everyone seems to know how to <em>do</em> AI in healthcare</h1>
       <p class="sub">Cammelot is a simulation game. You are the board of a made-up Dutch GP practice and hospital. You hire staff and buy AI and IT one measure at a time, and the game compares your town with the same town where nothing changed.</p>
-      <p class="cta"><a class="button big" href="minister/">Pick a mission</a> <a class="button alt" href="minister/?case=scribe">Play case 1 (about 10 minutes)</a></p>
-      <p class="small">Made by Simone Cammel. Free, no account. A synthetic model, not a forecast. About 2 MB, works on a phone, best on a laptop. <a href="game/">How the model works</a></p>
+      <p class="cta"><a class="button big" href="minister/">Pick a mission</a> <a class="button alt" href="game/">How the model works</a></p>
+      <p class="small">Made by Simone Cammel. Free, no account. A synthetic model, not a forecast. About 2 MB, works on a phone, best on a laptop.</p>
     </div>
     <div class="xmas-pic"><span class="cardpic"><img src="img/xmas-town.png" width="610" height="213.5" alt="The town in December: snow on the roofs and trees, a Christmas tree with presents in front of the market, and Santa on the pavement." loading="lazy"></span></div>
   </div>
@@ -55,7 +55,7 @@
   <h2 id="how-it-plays-title">How it plays</h2>
   <div class="playgrid">
     <ol class="steps">
-      <li><strong>Pick a mission or a case.</strong> Each is one town with one question, covers one to three years of town time and takes about 10 to 20 minutes to play.</li>
+      <li><strong>Pick a mission.</strong> Each has one goal, covers one to three years of town time and takes about 10 to 20 minutes to play.</li>
       <li><strong>Look around.</strong> Click a resident to see which GP they have and what they are waiting for. Three advisors along the top watch the money, the waits and the IT.</li>
       <li><strong>Decide.</strong> Hire doctors, buy an AI scribe, build a record link between the GP and the hospital. Everything is paid from the insurer contracts and takes time to work. Once a season the board meets and settles what the advisors disagree about.</li>
       <li><strong>Compare.</strong> The game runs day by day and can be paused or sped up. The main figures have Ghost Cammelot's beside them in grey. Ghost Cammelot is the same town with the same flu winters, where nobody acts.</li>
@@ -63,41 +63,38 @@
     </ol>
     <div class="playloop"><div class="loop"><video src="img/hero.webm" poster="img/hero.png" width="640" height="360" autoplay muted loop playsinline preload="metadata" aria-label="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen."></video><img src="img/hero.png" width="640" height="360" alt="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen." class="poster"></div></div>
   </div>
-  <h3 class="cases-h">The four cases</h3>
-  <div class="cases">
-    <a class="casecard" href="minister/?case=scribe">
-      <span class="cardpic"><img src="img/card-case1.png" width="560" height="315" alt="De Brink GP practice in case 1 with a line of residents outside and a count of people waiting over its door." loading="lazy"></span>
-      <p class="kicker">Case 1 · one year · about 10 minutes</p>
-      <h3>The scribe</h3>
-      <p class="q">What happens when AI speeds up the GP but not the hospital?</p>
-      <p>One of De Brink's two GPs is back from sick leave for a day a week, and people wait about a week to see a GP. Your three advisors each want something else: a third GP, an AI scribe, or a third specialist at the hospital.</p>
-      <p class="go">Play case 1</p>
-    </a>
-    <a class="casecard" href="minister/?case=record">
-      <span class="cardpic"><img src="img/card-case2.png" width="400" height="225" alt="Yara's list in case 2: the record link in the hospital's IT queue, with its steps from contract to release and the date it goes live." loading="lazy"></span>
-      <p class="kicker">Case 2 · three years · about 15 minutes</p>
-      <h3>The record link</h3>
-      <p class="q">Can AI work before the GP and the hospital can read each other's records?</p>
-      <p>Yara from IT wants a triage agent at De Brink, but it reads people's history from a record link that Cammelot doesn't have yet. Building the link takes her team about five months, and everything else you buy for the hospital waits in the same IT queue.</p>
-      <p class="go">Play case 2</p>
-    </a>
-    <a class="casecard" href="minister/?case=software">
-      <span class="cardpic"><img src="img/card-case3.png" width="440" height="248" alt="The X-ray view in case 3: the GP system and the hospital record drawn over the town, joined by a letter line." loading="lazy"></span>
-      <p class="kicker">Case 3 · two years · about 15 minutes</p>
-      <h3>The software company</h3>
-      <p class="q">When does more software make care easier to knock out?</p>
-      <p>The company behind De Brink's practice software has been hit by ransomware in two other regions, and Yara expects it to reach Cammelot early next year. Every tool you buy comes from another company with its own link into the computers.</p>
-      <p class="go">Play case 3</p>
-    </a>
-    <a class="casecard" href="minister/?case=foundation">
-      <span class="cardpic"><img src="img/card-case4.png" width="560" height="315" alt="Yara's table in case 4: tools the hospital can buy this season, each with a price and the IT weeks it needs." loading="lazy"></span>
-      <p class="kicker">Case 4 · three years · about 20 minutes</p>
-      <h3>The review desk</h3>
-      <p class="q">When AI tools get cheap to make, where do they wait before they reach a patient?</p>
-      <p>Each season suppliers bring Cammelot Hospital new AI tools that are quick to make. Every one still waits for Yara's IT team, the privacy officer, the security officer and the clinical lead before it reaches a patient.</p>
-      <p class="go">Play case 4</p>
-    </a>
-  </div>
+  <h3 class="cases-h">The four towns behind the missions</h3>
+  <p>Each mission runs in one of four towns, and each town was built around one question. A town can also be played as an open case, without a mission goal and with three stars to earn.</p>
+  <ol class="towns">
+    <li><a href="minister/?case=scribe">
+      <span class="kicker">Case 1 · one year · about 10 minutes</span>
+      <strong>The scribe</strong>
+      <span class="q">What happens when AI speeds up the GP but not the hospital?</span>
+      <span class="used">The town of missions 1, 2, 3, 4 and 8</span>
+      <span class="go">Play case 1</span>
+    </a></li>
+    <li><a href="minister/?case=record">
+      <span class="kicker">Case 2 · three years · about 15 minutes</span>
+      <strong>The record link</strong>
+      <span class="q">Can AI work before the GP and the hospital can read each other's records?</span>
+      <span class="used">The town of missions 5 and 9</span>
+      <span class="go">Play case 2</span>
+    </a></li>
+    <li><a href="minister/?case=software">
+      <span class="kicker">Case 3 · two years · about 15 minutes</span>
+      <strong>The software company</strong>
+      <span class="q">When does more software make care easier to knock out?</span>
+      <span class="used">The town of missions 6 and 7</span>
+      <span class="go">Play case 3</span>
+    </a></li>
+    <li><a href="minister/?case=foundation">
+      <span class="kicker">Case 4 · three years · about 20 minutes</span>
+      <strong>The review desk</strong>
+      <span class="q">When AI tools get cheap to make, where do they wait before they reach a patient?</span>
+      <span class="used">The town of mission 10</span>
+      <span class="go">Play case 4</span>
+    </a></li>
+  </ol>
   <p class="small">The star targets are mine, picked for play. The playing times are my estimates for a first play at normal speed.</p>
 </section>
 
@@ -139,13 +136,7 @@
 <section class="prose" id="tests" aria-labelledby="tests-title">
   <h2 id="tests-title">Method</h2>
   <p>The game is a model built on my assumptions. It can compare choices in one made-up town, and it cannot predict a real one. I work in Big Tech, so a bias towards AI should be assumed.</p>
-  <p>Each of the four cases puts one question to the town.</p>
-  <ol>
-    <li><strong>The scribe.</strong> What happens when AI speeds up the GP but not the hospital?</li>
-    <li><strong>The record link.</strong> Can AI work before the GP and the hospital can read each other's records?</li>
-    <li><strong>The software company.</strong> When does more software make care easier to knock out?</li>
-    <li><strong>The review desk.</strong> When AI tools get cheap to make, where do they wait before they reach a patient?</li>
-  </ol>
+  <p>Each of the four towns puts one question, listed under <a href="#how-it-plays">How it plays</a>. A mission adds a starting situation from the news and one goal.</p>
   <p>Every town is compared with a control, Ghost Cammelot. It has the same people, the same flu winters and the same attacks on the same days, and nobody there hires or buys anything. For each question the computer plays the case in many simulated towns with a few fixed plans, which gives the average effect of a plan and how often it goes the other way. A player plays one of those towns.</p>
   <p>The residents follow Dutch figures for ages, illness, referrals and deaths. Of the game's 265 settings, 14 come from a source, 10 are worked out from a real figure and 241 I picked for play, such as prices and what each tool does. <a href="game/">How the model works</a> lists them.</p>
 </section>
