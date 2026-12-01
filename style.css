@@ -545,5 +545,6 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 .towns a:hover, .towns a:focus-visible { background: #fffaf0; }
 .towns .kicker, .towns strong, .towns .q, .towns .used, .towns .go { display: block; }
 .towns strong { font: 400 1.35rem/1.2 var(--display); margin: 0.15rem 0 0.25rem; }
-.towns .used { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.towns .used { margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.towns .q { font-weight: 700; }
 .towns .go { margin-top: 0.4rem; font-weight: 700; text-decoration: underline; }
