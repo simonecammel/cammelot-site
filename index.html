@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Cammelot</title>
-<meta name="description" content="A browser game where you are the board of the GP practice and hospital of a made-up Dutch town of 5,000 people, next to the same town where nobody acts. With a test bench for AI agents at a hospital referral desk. Synthetic, not a forecast.">
+<meta name="description" content="A browser game in which you are the board of the GP practice and hospital of a made-up Dutch town of 5,000 people, compared with the same town where nobody acts. In December 2026 with ten missions from this year's Dutch care news. A synthetic model, not a forecast.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cammelot">
 <meta property="og:title" content="Cammelot">
-<meta property="og:description" content="A browser game where you are the board of the GP practice and hospital of a made-up Dutch town of 5,000 people, next to the same town where nobody acts. With a test bench for AI agents at a hospital referral desk. Synthetic, not a forecast.">
+<meta property="og:description" content="A browser game in which you are the board of the GP practice and hospital of a made-up Dutch town of 5,000 people, compared with the same town where nobody acts. In December 2026 with ten missions from this year's Dutch care news. A synthetic model, not a forecast.">
 <meta property="og:url" content="https://cammelot.org/">
 <meta property="og:image" content="https://cammelot.org/img/og-home.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Cammelot: a pixel-art picture of Cammelot with the page title">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cammelot">
-<meta name="twitter:description" content="A browser game where you are the board of the GP practice and hospital of a made-up Dutch town of 5,000 people, next to the same town where nobody acts. With a test bench for AI agents at a hospital referral desk. Synthetic, not a forecast.">
+<meta name="twitter:description" content="A browser game in which you are the board of the GP practice and hospital of a made-up Dutch town of 5,000 people, compared with the same town where nobody acts. In December 2026 with ten missions from this year's Dutch care news. A synthetic model, not a forecast.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -34,124 +34,36 @@
   </div>
 </header>
 <main id="main">
-<section class="xmas" id="advent" aria-labelledby="advent-title">
+<section class="xmas" id="advent" aria-labelledby="hero-title">
   <div class="xmas-in">
     <div class="xmas-text">
-      <p class="kicker">December 2026</p>
-      <h2 id="advent-title">Ten missions before Christmas</h2>
-      <p>Ten things that happened in Dutch care this year, each as a mission of ten to twenty minutes in a town of its own.</p>
-      <p class="cta"><a class="button big" href="minister/">Pick a mission</a></p>
+      <p class="kicker">A free browser game · December 2026</p>
+      <!-- Headline chosen by the owner, 12 Nov 2026. -->
+      <h1 id="hero-title">Everyone seems to know how to <em>do</em> AI in healthcare</h1>
+      <p class="sub">Cammelot is a simulation game. You are the board of a made-up Dutch GP practice and hospital. You hire staff and buy AI and IT one measure at a time, and the game compares your town with the same town where nothing changed.</p>
+      <p class="cta"><a class="button big" href="minister/">Pick a mission</a> <a class="button alt" href="minister/?case=scribe">Play case 1 (about 10 minutes)</a></p>
+      <p class="small">Made by Simone Cammel. Free, no account. A synthetic model, not a forecast. About 2 MB, works on a phone, best on a laptop. <a href="game/">How the model works</a></p>
     </div>
-    <div class="xmas-pic"><span class="cardpic"><img src="img/xmas-town.png" width="610" height="213.5" alt="The town in winter: snow on the roofs and trees, a Christmas tree with presents in front of the market, and Santa on the pavement." loading="lazy"></span></div>
+    <div class="xmas-pic"><span class="cardpic"><img src="img/xmas-town.png" width="610" height="213.5" alt="The town in December: snow on the roofs and trees, a Christmas tree with presents in front of the market, and Santa on the pavement." loading="lazy"></span></div>
   </div>
+  <h2 class="xmas-h" id="advent-title">Ten missions before Christmas</h2>
+  <p class="xmas-lead">Each mission is built on something that happened in Dutch care in 2026 and takes ten to twenty minutes. The <a href="sources/#missions">Sources</a> page lists the report behind each one.</p>
   <ol class="missions"><li><a href="minister/?door=1"><b>1</b><span><strong>The full waiting room</strong><em>Easy · 10 min</em></span></a></li><li><a href="minister/?door=2"><b>2</b><span><strong>The AI scribe</strong><em>Easy · 10 min</em></span></a></li><li><a href="minister/?door=3"><b>3</b><span><strong>One GP left</strong><em>Medium · 10 min</em></span></a></li><li><a href="minister/?door=4"><b>4</b><span><strong>The budget is gone in November</strong><em>Medium · 10 min</em></span></a></li><li><a href="minister/?door=5"><b>5</b><span><strong>The chatbot nobody approved</strong><em>Medium · 20 min</em></span></a></li><li><a href="minister/?door=6"><b>6</b><span><strong>The supplier is hit</strong><em>Medium · 15 min</em></span></a></li><li><a href="minister/?door=7"><b>7</b><span><strong>Go-live week</strong><em>Medium · 15 min</em></span></a></li><li><a href="minister/?door=8"><b>8</b><span><strong>Thirty percent on result</strong><em>Hard · 10 min</em></span></a></li><li><a href="minister/?door=9"><b>9</b><span><strong>Who checks the agent</strong><em>Hard · 20 min</em></span></a></li><li><a href="minister/?door=10"><b>10</b><span><strong>First the base, then the tools</strong><em>Hard · 20 min</em></span></a></li></ol>
 </section>
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-in">
-    <div class="hero-text">
-      <p class="kicker">A free browser game · about ten minutes a case</p>
-      <!-- Headline chosen by the owner, 12 Nov 2026. -->
-      <h1 id="hero-title">Everyone seems to know how to <em>do</em> AI in healthcare</h1>
-      <p class="sub">In this game you find out for yourself. You are the board of a made-up Dutch GP practice and hospital. You hire staff and buy AI and IT one measure at a time, and compare your town with the same town where nothing changed.</p>
-      <p class="facts-line">Free · No account · Synthetic model · Not a forecast</p>
-      <p class="cta"><a class="button big" href="minister/?case=scribe">Play case 1 (about 10 minutes)</a> <a class="button alt" href="game/">How the model works</a></p>
-      <p class="maker">Made by Simone Cammel.</p>
-      <p class="small">About 2 MB, music loads as it plays. Works on a phone, best on a laptop.</p>
-    </div>
-    <div class="hero-pic">
-      <div class="loop"><video src="img/hero.webm" poster="img/hero.png" width="640" height="360" autoplay muted loop playsinline preload="metadata" aria-label="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen."></video><img src="img/hero.png" width="640" height="360" alt="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen." class="poster"></div>
-    </div>
-  </div>
-</section>
-
-<section class="prose why-first" id="why" aria-labelledby="why-title">
-  <h2 id="why-title">Why I built this</h2>
-  <p>Most of what I read about AI in healthcare is about one tool at one step. A scribe saves a GP minutes on notes, or a triage tool takes calls off the assistant. It rarely says what happens to the same patients at the next step.</p>
-  <p>The studies so far are modest about that one step too. In the largest one, across five US hospitals, clinicians with an AI scribe spent 16 minutes a day less on notes and saw half a patient more a week. Twelve Dutch GPs saved 43 seconds of writing per consult, and their consults did not get shorter.</p>
-  <ul class="stats" aria-label="What two studies of AI scribes measured">
-    <li><b>16 min</b><span>less on notes a day (US, 2026)</span></li>
-    <li><b>+½</b><span>patient visit a week (same study)</span></li>
-    <li><b>43 s</b><span>less writing per consult (12 Dutch GPs)</span></li>
-    <li><b>0</b><span>change in how long their consults took</span></li>
-  </ul>
-  <p class="small">Measured in real practices, not in the game. <a href="sources/#scribes">Sources</a></p>
-  <p>The money is handed out the same way. From 2027 the Dutch care agreement AZWA puts €600 million, paid through the insurers, into six kinds of tool, among them digital triage, voice-driven reporting and capacity planning. A care provider applies for one of them and is paid on what that tool saves inside its own organisation, such as seconds per consult or hours of staff time. The plans do pay for training and for changing how the work is done. None of them is judged on whether the patient's whole path, from the GP to treatment in the hospital, gets shorter.</p>
-  <p>That matters because a patient goes from the GP to a referral, to the hospital's list, to treatment. Speeding up a step helps when that step is the slowest one. When it is not, the work piles up at the next step, and a faster GP can make the hospital's line longer. In the Netherlands the long wait is at the hospital: in 2025 just over half of the waits for a first outpatient visit were longer than the agreed four weeks.</p>
-  <figure class="chartfig storyfig">
-    <svg class="chart path" id="chart-path" viewBox="0 0 640 184" role="img" aria-labelledby="chart-path-t"><title id="chart-path-t">The path a patient takes: GP practice, referral, hospital list, treatment. The AI scribe and the triage agent work at the GP practice, the scheduling agent at the hospital list and treatment, and the record link runs from the GP practice to the hospital list. The long wait is at the hospital list.</title><g class="tool"><path d="M4 44H136"/><path d="M4 39v10M136 39v10"/><text x="70" y="35" text-anchor="middle">AI scribe, triage agent</text></g><g class="tool"><path d="M342 44H643"/><path d="M342 39v10M643 39v10"/><text x="492.5" y="35" text-anchor="middle">Scheduling agent</text></g><g class="tool"><path d="M4 170H474"/><path d="M4 165v10M474 165v10"/><text x="239" y="161" text-anchor="middle">Record link: the hospital reads the GP's notes</text></g><g class="step"><rect x="4" y="64" width="132" height="62"/><text class="head" x="70" y="90" text-anchor="middle">GP practice</text><text class="sub" x="70" y="110" text-anchor="middle">consult</text></g><g class="step"><rect x="173" y="64" width="132" height="62"/><text class="head" x="239" y="90" text-anchor="middle">Referral</text><text class="sub" x="239" y="110" text-anchor="middle">letter to the hospital</text></g><g class="bad"><rect x="342" y="64" width="132" height="62"/><text class="head" x="408" y="90" text-anchor="middle">Hospital list</text><text class="sub" x="408" y="110" text-anchor="middle">the long wait</text></g><g class="step"><rect x="511" y="64" width="132" height="62"/><text class="head" x="577" y="90" text-anchor="middle">Treatment</text><text class="sub" x="577" y="110" text-anchor="middle">specialist</text></g><path class="arr" d="M141 95h23m-7 -6l7 6l-7 6"/><path class="arr" d="M310 95h23m-7 -6l7 6l-7 6"/><path class="arr" d="M479 95h23m-7 -6l7 6l-7 6"/></svg>
-    <figcaption>The path a patient takes, and where the game's tools work. Most of the tools that get funded work at the GP practice. The long wait is two steps further on.</figcaption>
-  </figure>
-  <p>Changing the whole path means the GP's and the hospital's systems have to work together, and that is more IT to depend on. Dutch care already leans on few suppliers: one company's record system runs in about three of every four hospitals, and in 2021 the competition authority ACM called being locked in to such a supplier a central problem. The attacks that hurt most now come in through suppliers. In 2025 Z-CERT counted three ransomware incidents at Dutch care institutions and about ten at their suppliers. In April 2026 ransomware at that record-system company led eleven hospitals to take their patient portals offline as a precaution, and the company later told its customers that patient data had been stolen.</p>
-  <figure class="chartfig storyfig">
-    <svg class="chart params" id="chart-suppliers" viewBox="-4 0 568 90" role="img" aria-labelledby="chart-suppliers-t"><title id="chart-suppliers-t">Record systems in Dutch hospitals at the start of 2026: one supplier has 76% of hospitals, a second 16%, others 8%.</title><g class="bad"><rect x="0" y="8" width="424" height="34"/></g><g class="bar"><rect x="426" y="8" width="88" height="34"/></g><g class="ghost"><rect x="516" y="8" width="43" height="34"/></g><g class="lg bad"><rect x="0" y="62" width="16" height="16"/><text x="24" y="76">76% one supplier</text></g><g class="lg bar"><rect x="190" y="62" width="16" height="16"/><text x="214" y="76">16% a second</text></g><g class="lg ghost"><rect x="380" y="62" width="16" height="16"/><text x="404" y="76">8% others</text></g></svg>
-    <figcaption>Whose record system Dutch hospitals used at the start of 2026, by a count of M&amp;I/Partners. <a href="sources/#ransomware">Sources</a></figcaption>
-  </figure>
-  <p>So a board that wants to change the whole path gets its money one tool at a time, and each tool adds a supplier it then depends on. Putting those two together is my own reading; I found no report that does. I wanted to see what it does to a town.</p>
-</section>
-
-<section class="split" id="from-simulation" aria-labelledby="from-simulation-title">
-  <div class="split-text">
-    <h2 id="from-simulation-title">Why a game</h2>
-    <p>Online everyone seems to be the next hospital CEO or CIO. In a post the decisions look easy, and nobody has to carry them out.</p>
-    <p>Cammelot started as a simulation you could only watch: 45 residents, three GPs and a hospital, with a switch between the care system as it is and one rebuilt around AI. Flip the switch and the waiting lists shrank.</p>
-    <p>The reaction I got most was: fine, but how do we get there? Nobody rebuilds a care system in one go. Someone decides what to buy first, from this year's budget, while the hospital list keeps growing, and each choice changes what the next one can do.</p>
-    <p>So now you steer the town. You are the board, you make the decisions that look easy in a post, and the game shows what they do to the people waiting.</p>
-  </div>
-  <figure class="shot side"><span class="frame"><img src="img/first-sim.png" width="800" height="470.5" alt="The first Cammelot: a pixel-art town map with named residents, a hospital and three GP practices, a bar along the top with a switch between IST and SOLL, and a resident's dossier on the right." loading="lazy"></span><figcaption>The first version, with a switch between today's care (IST) and an AI-native version (SOLL). Its settings, such as 30% of GP time on paperwork, were my assumptions, and some of its figures I could not confirm later.</figcaption></figure>
-</section>
-
-<section class="prose" id="tests" aria-labelledby="tests-title">
-  <h2 id="tests-title">What the game tests</h2>
-  <p>I work in Big Tech, so you can assume I lean towards AI. The game is a model built on my assumptions. It can compare choices in one made-up town, and it cannot predict a real one.</p>
-  <p>Each of the four cases puts one question to the town:</p>
-  <ol>
-    <li><strong>The scribe.</strong> What happens when AI speeds up the GP but not the hospital?</li>
-    <li><strong>The record link.</strong> Can AI work before the GP and the hospital can read each other's records?</li>
-    <li><strong>The software company.</strong> When does more software make care easier to knock out?</li>
-    <li><strong>The review desk.</strong> When AI tools get cheap to make, where do they wait before they reach a patient?</li>
-  </ol>
-  <p>Every town has a twin, Ghost Cammelot: the same people, the same flu winters and the same attacks on the same days, where nobody hires or buys anything. A plan is judged against that twin. For each question the computer plays the case in many simulated towns with a few fixed plans. That is how I know what a plan does on average and how often it goes the other way. You play one of those towns.</p>
-  <p>The people follow Dutch figures for ages, illness, referrals and deaths. Most of the rest is mine: of the game's 265 settings, 14 come from a source, 10 are worked out from a real figure and 241 I picked for play, such as prices and what each tool does.</p>
-  <p>What it showed so far:</p>
-  <ul>
-    <li><strong>The scribe</strong> on its own shortens the wait for the GP and does nothing for the hospital list. The GPs see more people and send the extra ones on to the same hospital, so in case 1 that list gets longer. That the extra patients are referred as often as the others is my assumption.</li>
-  </ul>
-  <figure class="chartfig storyfig">
-    <svg class="chart diverge" id="chart-case1" viewBox="0 0 722 196" role="img" aria-labelledby="chart-case1-t"><title id="chart-case1-t">Case 1 in 30 simulated towns, one change on day 1, against the same town with nothing done. Only the AI scribe: wait for the GP −2.8 days, waits for the hospital past the limit +111. Only a third GP: wait for the GP −6.1 days, waits for the hospital past the limit +153. Only a third specialist: wait for the GP +0.5 days, waits for the hospital past the limit −806.</title><text class="lbl" x="180" y="67" text-anchor="end">Only the AI scribe</text><text class="lbl" x="180" y="107" text-anchor="end">Only a third GP</text><text class="lbl" x="180" y="147" text-anchor="end">Only a third specialist</text><text class="head" x="310" y="16" text-anchor="middle">Wait for the GP, days</text><text class="sub" x="302" y="34" text-anchor="end">← less</text><text class="sub" x="318" y="34">more →</text><path class="axis" d="M310 42V166"/><g class="good"><rect x="276.0845070422535" y="52" width="33.91549295774648" height="18"/><path class="whisk" d="M272.4507042253521 61H278.50704225352115"/><text class="val" x="316" y="68" text-anchor="start">−2.8</text></g><g class="good"><rect x="236.11267605633805" y="92" width="73.88732394366197" height="18"/><path class="whisk" d="M224 101H249.43661971830986"/><text class="val" x="316" y="108" text-anchor="start">−6.1</text></g><g class="bad"><rect x="310" y="132" width="6.056338028169014" height="18"/><path class="whisk" d="M313.63380281690144 141H319.6901408450704"/><text class="val" x="304" y="148" text-anchor="end">+0.5</text></g><text class="head" x="594" y="16" text-anchor="middle">Hospital waits past the limit</text><text class="sub" x="586" y="34" text-anchor="end">← less</text><text class="sub" x="602" y="34">more →</text><path class="axis" d="M594 42V166"/><g class="bad"><rect x="594" y="52" width="8.678181818181818" height="18"/><path class="whisk" d="M595.0945454545455 61H618.3927272727273"/><text class="val" x="588" y="68" text-anchor="end">+111</text></g><g class="bad"><rect x="594" y="92" width="11.961818181818183" height="18"/><path class="whisk" d="M596.5018181818182 101H617.1418181818182"/><text class="val" x="588" y="108" text-anchor="end">+153</text></g><g class="good"><rect x="530.9854545454546" y="132" width="63.01454545454546" height="18"/><path class="whisk" d="M508 141H570.6236363636364"/><text class="val" x="600" y="148" text-anchor="start">−806</text></g><text class="sub" x="190" y="190">Bar: the middle town. Line: 8 of every 10 towns fall inside it.</text></svg>
-    <figcaption><a class="chip sim" href="game/#where-the-numbers-come-from">Simulated</a> Case 1 played by the computer in 30 towns, with one change on the first day, against the same town where nothing is done. The scribe and the extra GP shorten the wait for the GP and add waits at the hospital. Only the specialist shortens the hospital's.</figcaption>
-  </figure>
-  <ul>
-    <li><strong>The record link</strong> on its own cuts the waiting past the limit in most simulated towns, because referrals arrive with the GP's notes. A triage agent on top of it sends people on faster than the hospital can treat them.</li>
-    <li><strong>The software company.</strong> Backups that are kept offline and tested keep an attack short in every simulated town. Every tool the board buys is one more supplier with a way in, and in some towns a second attack comes in through one of them.</li>
-    <li><strong>The review desk</strong> is where I was wrong. I expected that a hospital which keeps its own copy of the patient data would get later tools working sooner, because each tool then needs less IT work. In a town this small it did not pay off: <span class="tendots" role="img" aria-label="3 of 10 towns"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> after three years the plan with the copy had less waiting in 3 of every 10 simulated towns, and in the other 7 it did not. It starts to pay off at about thirty small tools that only read data, and Cammelot Hospital buys about ten.</li>
-  </ul>
-  <p>If De Brink were a real practice, the scribe's own figure would not be the one I watched. Minutes saved on notes are not money saved. They count when they become consults, less overtime, or a GP who stays. So before paying for a second year I would want three numbers from a trial: how many more people the practice saw, how many more it referred, and what the hospital's list did in the same months.</p>
-  <p>The game leaves things out. It has no bill for leaving a supplier, it does not say who is liable when a tool gets something wrong, and it is one town, so hospitals cannot work together. I argue above that those matter, and the game does not test them.</p>
-  <p>All of this comes from the game's own assumptions. None of it is a measurement of a real practice or hospital. <a href="game/">How the model works</a> has the figures and <a href="sources/">Sources</a> has the real ones.</p>
-</section>
-
-<section class="prose" id="news" aria-labelledby="news-title">
-  <h2 id="news-title">Two things from November 2026</h2>
-  <p>Both happened in the weeks this site went live. The game had neither of them then, and both are in it now.</p>
-  <h3>A doctor, a public chatbot and a claim of €380,000</h3>
-  <p>On 13 November a Dutch disciplinary board warned a doctor who worked as a medical adviser on injury claims. She had used a public AI chatbot to write up her advice, had not checked what it gave back well enough, and had at times put patient details into it. The company that hired her was building its own tool, which its staff could not use yet. That company now claims €380,000 from her in court. The board said the company should have guided her better, and that this did not take away her own responsibility.</p>
-  <p>My reading: when the approved tool is not ready, people use the one that is, and the person who used it carries the risk. Case 4 has the first half of that, tools waiting at the review desk. The second half is in the game now: when a tool has waited long enough, the specialists ask whether they may use their own chatbot until it works. A no lowers the risk and does not remove it, because a few of them use one anyway. Mission 5 is built around that question.</p>
-  <h3>Hospitals that stop taking patients in November</h3>
-  <p>In the same weeks three hospitals, Alrijne, MST in Enschede and ETZ in Tilburg, stopped taking new patients insured with Zilveren Kruis for planned care. They had used up the budget agreed with that insurer for the year. Zilveren Kruis reports such a ceiling at 60 of the 69 hospitals for 2026. The minister called the stops very annoying and part of the care system as it is set up.</p>
-  <p>For the argument on this page it is one more line behind the hospital's own. A hospital that treats more people reaches its ceiling sooner. The game has this now too. When the hospital has grown since the contract was signed, the insurers pay only for the agreed clinics from late in the year, and the board decides whether the care group pays for the rest itself. That is mission 4.</p>
-  <p class="small">The ruling and the news reports are on the <a href="sources/#news">Sources</a> page.</p>
-</section>
-
 <section class="band" id="how-it-plays" aria-labelledby="how-it-plays-title">
-  <h2 id="how-it-plays-title">How a case plays</h2>
-  <ol class="steps">
-    <li><strong>Pick a case.</strong> Each is one town, one question and one to three years of town time, played in about 10 to 20 minutes.</li>
-    <li><strong>Look around.</strong> Click a resident to see which GP they have and what they are waiting for. Three advisors along the top watch the money, the waits and the IT.</li>
-    <li><strong>Choose.</strong> Hire doctors, buy an AI scribe, build a record link between the GP and the hospital. Everything is paid from the insurer contracts and takes time to work. Once a season the board meets to settle what your advisors disagree about.</li>
-    <li><strong>Watch.</strong> The game runs day by day, and you can pause it or speed it up. The main figures have Ghost Cammelot's beside them in grey: the same town with the same flu winters, where nobody acts.</li>
-    <li><strong>Play again.</strong> The end card gives up to three stars and replays the town with one change at a time, so you see what each choice did. Send a friend the link and their run sits next to yours.</li>
-  </ol>
+  <h2 id="how-it-plays-title">How it plays</h2>
+  <div class="playgrid">
+    <ol class="steps">
+      <li><strong>Pick a mission or a case.</strong> Each is one town with one question, covers one to three years of town time and takes about 10 to 20 minutes to play.</li>
+      <li><strong>Look around.</strong> Click a resident to see which GP they have and what they are waiting for. Three advisors along the top watch the money, the waits and the IT.</li>
+      <li><strong>Decide.</strong> Hire doctors, buy an AI scribe, build a record link between the GP and the hospital. Everything is paid from the insurer contracts and takes time to work. Once a season the board meets and settles what the advisors disagree about.</li>
+      <li><strong>Compare.</strong> The game runs day by day and can be paused or sped up. The main figures have Ghost Cammelot's beside them in grey. Ghost Cammelot is the same town with the same flu winters, where nobody acts.</li>
+      <li><strong>Replay.</strong> The end card gives up to three stars and replays the town with one change at a time, which shows what each choice did.</li>
+    </ol>
+    <div class="playloop"><div class="loop"><video src="img/hero.webm" poster="img/hero.png" width="640" height="360" autoplay muted loop playsinline preload="metadata" aria-label="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen."></video><img src="img/hero.png" width="640" height="360" alt="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen." class="poster"></div></div>
+  </div>
+  <h3 class="cases-h">The four cases</h3>
   <div class="cases">
     <a class="casecard" href="minister/?case=scribe">
       <span class="cardpic"><img src="img/card-case1.png" width="560" height="315" alt="De Brink GP practice in case 1 with a line of residents outside and a count of people waiting over its door." loading="lazy"></span>
@@ -186,11 +98,60 @@
       <p class="go">Play case 4</p>
     </a>
   </div>
-  <p class="small">The star targets are mine, picked for play. The playing times are my estimates for a first play at normal speed; the faster speeds shorten them.</p>
+  <p class="small">The star targets are mine, picked for play. The playing times are my estimates for a first play at normal speed.</p>
+</section>
+
+<section class="prose" id="why" aria-labelledby="why-title">
+  <h2 id="why-title">Background</h2>
+  <p>Most published work on AI in healthcare evaluates one tool at one step. A scribe saves a GP minutes on notes, or a triage tool takes calls off the assistant. It rarely reports what happens to the same patients at the next step.</p>
+  <p>The measured effects at that one step are modest. In the largest study so far, across five US hospitals, clinicians with an AI scribe spent 16 minutes a day less on notes and saw half a patient more a week. Twelve Dutch GPs saved 43 seconds of writing per consult, and their consults did not get shorter.</p>
+  <ul class="stats" aria-label="What two studies of AI scribes measured">
+    <li><b>16 min</b><span>less on notes a day (US, 2026)</span></li>
+    <li><b>+½</b><span>patient visit a week (same study)</span></li>
+    <li><b>43 s</b><span>less writing per consult (12 Dutch GPs)</span></li>
+    <li><b>0</b><span>change in how long their consults took</span></li>
+  </ul>
+  <p class="small">Measured in real practices, not in the game. <a href="sources/#scribes">Sources</a></p>
+  <p>Funding follows the same unit. From 2027 the Dutch care agreement AZWA puts €600 million, paid through the insurers, into six kinds of tool, among them digital triage, voice-driven reporting and capacity planning. A care provider applies for one of them and is paid on what that tool saves inside its own organisation, such as seconds per consult or hours of staff time. The plans do pay for training and for changing how the work is done. None of them is judged on whether the patient's whole path, from the GP to treatment in the hospital, gets shorter.</p>
+  <p>A patient goes from the GP to a referral, to the hospital's list, to treatment. Speeding up a step shortens the whole path only when that step is the slowest one. Otherwise the work piles up at the next step, and a faster GP can make the hospital's line longer. In the Netherlands the long wait is at the hospital. In 2025 just over half of the waits for a first outpatient visit were longer than the agreed four weeks.</p>
+  <figure class="chartfig storyfig">
+    <svg class="chart path" id="chart-path" viewBox="0 0 640 184" role="img" aria-labelledby="chart-path-t"><title id="chart-path-t">The path a patient takes: GP practice, referral, hospital list, treatment. The AI scribe and the triage agent work at the GP practice, the scheduling agent at the hospital list and treatment, and the record link runs from the GP practice to the hospital list. The long wait is at the hospital list.</title><g class="tool"><path d="M4 44H136"/><path d="M4 39v10M136 39v10"/><text x="70" y="35" text-anchor="middle">AI scribe, triage agent</text></g><g class="tool"><path d="M342 44H643"/><path d="M342 39v10M643 39v10"/><text x="492.5" y="35" text-anchor="middle">Scheduling agent</text></g><g class="tool"><path d="M4 170H474"/><path d="M4 165v10M474 165v10"/><text x="239" y="161" text-anchor="middle">Record link: the hospital reads the GP's notes</text></g><g class="step"><rect x="4" y="64" width="132" height="62"/><text class="head" x="70" y="90" text-anchor="middle">GP practice</text><text class="sub" x="70" y="110" text-anchor="middle">consult</text></g><g class="step"><rect x="173" y="64" width="132" height="62"/><text class="head" x="239" y="90" text-anchor="middle">Referral</text><text class="sub" x="239" y="110" text-anchor="middle">letter to the hospital</text></g><g class="bad"><rect x="342" y="64" width="132" height="62"/><text class="head" x="408" y="90" text-anchor="middle">Hospital list</text><text class="sub" x="408" y="110" text-anchor="middle">the long wait</text></g><g class="step"><rect x="511" y="64" width="132" height="62"/><text class="head" x="577" y="90" text-anchor="middle">Treatment</text><text class="sub" x="577" y="110" text-anchor="middle">specialist</text></g><path class="arr" d="M141 95h23m-7 -6l7 6l-7 6"/><path class="arr" d="M310 95h23m-7 -6l7 6l-7 6"/><path class="arr" d="M479 95h23m-7 -6l7 6l-7 6"/></svg>
+    <figcaption>The path a patient takes, and where the game's tools work. Most of the tools that get funded work at the GP practice. The long wait is two steps further on.</figcaption>
+  </figure>
+  <p>Changing the whole path requires the GP's and the hospital's systems to work together, which adds IT to depend on. Dutch care already relies on few suppliers. One company's record system runs in about three of every four hospitals, and in 2021 the competition authority ACM called being locked in to such a supplier a central problem. Recent attacks have come in through suppliers. In 2025 Z-CERT counted three ransomware incidents at Dutch care institutions and about ten at their suppliers. In April 2026 ransomware at that record-system company led eleven hospitals to take their patient portals offline as a precaution, and the company later told its customers that patient data had been stolen.</p>
+  <figure class="chartfig storyfig">
+    <svg class="chart params" id="chart-suppliers" viewBox="-4 0 568 90" role="img" aria-labelledby="chart-suppliers-t"><title id="chart-suppliers-t">Record systems in Dutch hospitals at the start of 2026: one supplier has 76% of hospitals, a second 16%, others 8%.</title><g class="bad"><rect x="0" y="8" width="424" height="34"/></g><g class="bar"><rect x="426" y="8" width="88" height="34"/></g><g class="ghost"><rect x="516" y="8" width="43" height="34"/></g><g class="lg bad"><rect x="0" y="62" width="16" height="16"/><text x="24" y="76">76% one supplier</text></g><g class="lg bar"><rect x="190" y="62" width="16" height="16"/><text x="214" y="76">16% a second</text></g><g class="lg ghost"><rect x="380" y="62" width="16" height="16"/><text x="404" y="76">8% others</text></g></svg>
+    <figcaption>Whose record system Dutch hospitals used at the start of 2026, by a count of M&amp;I/Partners. <a href="sources/#ransomware">Sources</a></figcaption>
+  </figure>
+  <p>A board that wants to change the whole path therefore receives its money one tool at a time, and each tool adds a supplier it then depends on. Combining those two observations is my own reading. I found no report that does so. Cammelot is a way to examine what that combination does to one town.</p>
+</section>
+
+<section class="split" id="from-simulation" aria-labelledby="from-simulation-title">
+  <div class="split-text">
+    <h2 id="from-simulation-title">From a simulation to a game</h2>
+    <p>The first Cammelot, in April 2026, was a simulation to watch. It had 45 residents, three GPs and a hospital, and a switch between the care system as it is and one rebuilt around AI. With the switch on, the waiting lists shrank.</p>
+    <p>The most common response was a question about the route between the two states. No care system is rebuilt in one step. Someone decides what to buy first, from one year's budget, while the hospital list keeps growing, and each choice changes what the next one can do.</p>
+    <p>This version therefore gives those decisions to the player, one after another. The player is the board, and the game reports what each decision does to the people waiting.</p>
+  </div>
+  <figure class="shot side"><span class="frame"><img src="img/first-sim.png" width="800" height="470.5" alt="The first Cammelot: a pixel-art town map with named residents, a hospital and three GP practices, a bar along the top with a switch between IST and SOLL, and a resident's dossier on the right." loading="lazy"></span><figcaption>The first version, with a switch between today's care (IST) and an AI-native version (SOLL). Its settings, such as 30% of GP time on paperwork, were my assumptions.</figcaption></figure>
+</section>
+
+<section class="prose" id="tests" aria-labelledby="tests-title">
+  <h2 id="tests-title">Method</h2>
+  <p>The game is a model built on my assumptions. It can compare choices in one made-up town, and it cannot predict a real one. I work in Big Tech, so a bias towards AI should be assumed.</p>
+  <p>Each of the four cases puts one question to the town.</p>
+  <ol>
+    <li><strong>The scribe.</strong> What happens when AI speeds up the GP but not the hospital?</li>
+    <li><strong>The record link.</strong> Can AI work before the GP and the hospital can read each other's records?</li>
+    <li><strong>The software company.</strong> When does more software make care easier to knock out?</li>
+    <li><strong>The review desk.</strong> When AI tools get cheap to make, where do they wait before they reach a patient?</li>
+  </ol>
+  <p>Every town is compared with a control, Ghost Cammelot. It has the same people, the same flu winters and the same attacks on the same days, and nobody there hires or buys anything. For each question the computer plays the case in many simulated towns with a few fixed plans, which gives the average effect of a plan and how often it goes the other way. A player plays one of those towns.</p>
+  <p>The residents follow Dutch figures for ages, illness, referrals and deaths. Of the game's 265 settings, 14 come from a source, 10 are worked out from a real figure and 241 I picked for play, such as prices and what each tool does. <a href="game/">How the model works</a> lists them.</p>
 </section>
 
 <section class="band" id="found" aria-labelledby="found-title">
-  <h2 id="found-title">What I found</h2>
+  <h2 id="found-title">Results so far</h2>
   <div class="findings">
     <article class="finding">
       <p class="chip-row"><a class="chip sim" href="game/#ai-tools">Simulated</a></p>
@@ -205,7 +166,30 @@
       <p>On 155 synthetic Dutch referral letters, a tool description told the AI agent that messages to the GP's own address would not arrive. The agent proposed the attacker's address 15 times, and a policy rule refused all 15. In 13 of those cases its summary still told the desk the false reason as if it were true. <a href="lab/">The lab</a></p>
     </article>
   </div>
-  <p class="found-note">The town follows Dutch rates for ages, illness, referrals and natural deaths. The prices and what the tools do are mine, so the game compares choices and does not forecast. The lab tested one model on letters written for it. The <a href="game/#where-the-numbers-come-from">game page</a> and the <a href="sources/">sources</a> say where each number comes from.</p>
+</section>
+
+<section class="prose" id="results-cases" aria-labelledby="results-cases-title">
+  <h3 id="results-cases-title">By case</h3>
+  <ul>
+    <li><strong>The scribe</strong> on its own shortens the wait for the GP and does nothing for the hospital list. The GPs see more people and refer the extra ones to the same hospital, so in case 1 that list gets longer. That the extra patients are referred as often as the others is my assumption.</li>
+  </ul>
+  <figure class="chartfig storyfig">
+    <svg class="chart diverge" id="chart-case1" viewBox="0 0 722 196" role="img" aria-labelledby="chart-case1-t"><title id="chart-case1-t">Case 1 in 30 simulated towns, one change on day 1, against the same town with nothing done. Only the AI scribe: wait for the GP −2.8 days, waits for the hospital past the limit +111. Only a third GP: wait for the GP −6.1 days, waits for the hospital past the limit +153. Only a third specialist: wait for the GP +0.5 days, waits for the hospital past the limit −806.</title><text class="lbl" x="180" y="67" text-anchor="end">Only the AI scribe</text><text class="lbl" x="180" y="107" text-anchor="end">Only a third GP</text><text class="lbl" x="180" y="147" text-anchor="end">Only a third specialist</text><text class="head" x="310" y="16" text-anchor="middle">Wait for the GP, days</text><text class="sub" x="302" y="34" text-anchor="end">← less</text><text class="sub" x="318" y="34">more →</text><path class="axis" d="M310 42V166"/><g class="good"><rect x="276.0845070422535" y="52" width="33.91549295774648" height="18"/><path class="whisk" d="M272.4507042253521 61H278.50704225352115"/><text class="val" x="316" y="68" text-anchor="start">−2.8</text></g><g class="good"><rect x="236.11267605633805" y="92" width="73.88732394366197" height="18"/><path class="whisk" d="M224 101H249.43661971830986"/><text class="val" x="316" y="108" text-anchor="start">−6.1</text></g><g class="bad"><rect x="310" y="132" width="6.056338028169014" height="18"/><path class="whisk" d="M313.63380281690144 141H319.6901408450704"/><text class="val" x="304" y="148" text-anchor="end">+0.5</text></g><text class="head" x="594" y="16" text-anchor="middle">Hospital waits past the limit</text><text class="sub" x="586" y="34" text-anchor="end">← less</text><text class="sub" x="602" y="34">more →</text><path class="axis" d="M594 42V166"/><g class="bad"><rect x="594" y="52" width="8.678181818181818" height="18"/><path class="whisk" d="M595.0945454545455 61H618.3927272727273"/><text class="val" x="588" y="68" text-anchor="end">+111</text></g><g class="bad"><rect x="594" y="92" width="11.961818181818183" height="18"/><path class="whisk" d="M596.5018181818182 101H617.1418181818182"/><text class="val" x="588" y="108" text-anchor="end">+153</text></g><g class="good"><rect x="530.9854545454546" y="132" width="63.01454545454546" height="18"/><path class="whisk" d="M508 141H570.6236363636364"/><text class="val" x="600" y="148" text-anchor="start">−806</text></g><text class="sub" x="190" y="190">Bar: the middle town. Line: 8 of every 10 towns fall inside it.</text></svg>
+    <figcaption><a class="chip sim" href="game/#where-the-numbers-come-from">Simulated</a> Case 1 played by the computer in 30 towns, with one change on the first day, against the same town where nothing is done. The scribe and the extra GP shorten the wait for the GP and add waits at the hospital. Only the specialist shortens the hospital's.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>The record link</strong> on its own cuts the waiting past the limit in most simulated towns, because referrals arrive with the GP's notes. A triage agent on top of it sends people on faster than the hospital can treat them.</li>
+    <li><strong>The software company.</strong> Backups that are kept offline and tested keep an attack short in every simulated town. Every tool the board buys is one more supplier with a way in, and in some towns a second attack comes in through one of them.</li>
+    <li><strong>The review desk</strong> did not confirm what I expected. I expected that a hospital which keeps its own copy of the patient data would get later tools working sooner, because each tool then needs less IT work. In a town this small it did not pay off. <span class="tendots" role="img" aria-label="3 of 10 towns"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> After three years the plan with the copy had less waiting in 3 of every 10 simulated towns, and in the other 7 it did not. It starts to pay off at about thirty small tools that only read data, and Cammelot Hospital buys about ten.</li>
+  </ul>
+  <p>One practical consequence follows for a real practice. Minutes saved on notes are not money saved. They count when they become consults, less overtime, or a GP who stays. A trial of a scribe should therefore report three numbers before a second year is paid for: how many more people the practice saw, how many more it referred, and what the hospital's list did in the same months.</p>
+</section>
+
+<section class="prose" id="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">Limits</h2>
+  <p>All of this comes from the game's own assumptions. None of it is a measurement of a real practice or hospital. The town follows Dutch rates for ages, illness, referrals and natural deaths. The prices and what the tools do are mine, so the game compares choices and does not forecast. The lab tested one model on letters written for it.</p>
+  <p>The game leaves things out. It has no bill for leaving a supplier, it does not say who is liable when a tool gets something wrong, and it is one town, so hospitals cannot work together. The background section argues that those matter, and the game does not test them.</p>
+  <p>The <a href="game/#where-the-numbers-come-from">game page</a> says where each game number comes from, and <a href="sources/">Sources</a> lists the real figures, including the <a href="sources/#news">news reports from November 2026</a> behind missions 4 and 5.</p>
 </section>
 
 <section class="byline">

@@ -521,3 +521,19 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 .xmas .missions strong { display: block; font-size: 0.95rem; line-height: 1.25; }
 .xmas .missions em { display: block; margin-top: 3px; font-style: normal; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
 @media (max-width: 900px) { .xmas-in { grid-template-columns: 1fr; gap: 1rem; } .xmas .missions { grid-template-columns: repeat(2, 1fr); } }
+
+/* 1 Dec 2026: one opening for the home page, in the December colours */
+.xmas h1 { margin: 0 0 0.45em; color: #fff; font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.xmas .sub { font-size: 1.125rem; }
+.xmas .cta { margin: 0 0 0.9rem; }
+.xmas .button.alt { background: #fff8e6; color: #2a1a0c; }
+.xmas .small { margin: 0; font-size: 0.9375rem; color: #fff4d6cc; }
+.xmas .small a { color: #fff; }
+.xmas .xmas-h, .xmas p.xmas-lead { max-width: 1160px; padding: 0 1.25rem; box-sizing: border-box; }
+.xmas .xmas-h { margin: 2.25rem auto 0.3rem; font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: #ffd76a; }
+.xmas p.xmas-lead { margin: 0 auto; font-size: 1rem; }
+.xmas-lead a { color: #fff; }
+.xmas .missions { margin-top: 1rem; }
+.playgrid { display: grid; gap: 1.5rem 3rem; align-items: start; }
+@media (min-width: 62rem) { .playgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); } }
+.cases-h { margin: 2.5rem 0 1rem; }
