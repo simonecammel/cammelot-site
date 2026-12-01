@@ -135,10 +135,24 @@
 
 <section class="prose" id="tests" aria-labelledby="tests-title">
   <h2 id="tests-title">Method</h2>
-  <p>The game is a model built on my assumptions. It can compare choices in one made-up town, and it cannot predict a real one. I work in Big Tech, so a bias towards AI should be assumed.</p>
-  <p>Each of the four towns puts one question, listed under <a href="#how-it-plays">How it plays</a>. A mission adds a starting situation from the news and one goal.</p>
-  <p>Every town is compared with a control, Ghost Cammelot. It has the same people, the same flu winters and the same attacks on the same days, and nobody there hires or buys anything. For each question the computer plays the case in many simulated towns with a few fixed plans, which gives the average effect of a plan and how often it goes the other way. A player plays one of those towns.</p>
-  <p>The residents follow Dutch figures for ages, illness, referrals and deaths. Of the game's 265 settings, 14 come from a source, 10 are worked out from a real figure and 241 I picked for play, such as prices and what each tool does. <a href="game/">How the model works</a> lists them.</p>
+  <h3>The town</h3>
+  <p>Cammelot has 5,000 residents whose ages, chronic conditions, GP visits, referrals and natural deaths follow Dutch rates. A resident who falls ill waits for the GP, is sometimes referred, and then waits for a first hospital visit and for treatment. The GPs and specialists can each see a limited number of people a day, and part of their day goes to paperwork.</p>
+  <h3>What is measured</h3>
+  <p>The outcome is the number of waits that go past the limit the Dutch care sector agreed on, which is 4 weeks for a first hospital visit and 7 weeks for treatment, counted over all 5,000 residents. Every figure is set against Ghost Cammelot, a copy of the town with the same people, the same flu winters and the same attacks on the same days, in which nobody hires or buys anything. Bad luck that hits both towns therefore cancels out. Chance inside one town remains, so a difference between two plans of under <span data-cal="oneTownNoise">10</span> months of overdue waiting is treated as too close to call.</p>
+  <h3>How a tool's effect is modelled</h3>
+  <p>A tool changes one rate at one step of the patient's path, and the rest follows from the queues.</p>
+  <ul>
+    <li>The AI scribe lowers the share of GP time spent on paperwork from 30% to 25%, and by default the GPs use that time for more consults. Both figures are worked out from a survey and a trial.</li>
+    <li>The record link cuts the referrals that arrive at the hospital without the GP's notes from 15 in 100 to 3, once every GP file in it is complete.</li>
+    <li>The scheduling agent adds 30% to what the hospital can treat. This figure is mine, and the game page also reports the results at 10% and at 2%.</li>
+    <li>The triage agent decides which callers need the GP. It misses 2% of serious cases at the start and more in each year that nobody checks its calls.</li>
+  </ul>
+  <h3>What slows a tool down</h3>
+  <p>No tool works at full strength on its first day. Staff start at about 30% of the effect and reach all of it after 120 days. A tool that works inside the hospital's systems also waits for the IT team and for the hospital's next release, and every tool comes from a supplier with its own link into the computers, through which an attack can come in.</p>
+  <h3>Where the numbers come from</h3>
+  <p>Of the game's 265 settings, 14 are taken from a named source, 10 are worked out from a real figure and 241 I picked for play, such as prices and most of what the tools do. The results are therefore comparisons between choices under these assumptions. One assumption matters most in case 1, namely that the extra patients a GP sees are referred as often as the others. <a href="game/">How the model works</a> lists every setting with its tag.</p>
+  <h3>How a result is obtained</h3>
+  <p>For each town the computer plays a few fixed plans in many simulated copies. A result below is the average over those copies, together with how often the plan went the other way. A player plays one of them.</p>
 </section>
 
 <section class="band" id="found" aria-labelledby="found-title">
@@ -173,6 +187,7 @@
 <section class="prose" id="limits" aria-labelledby="limits-title">
   <h2 id="limits-title">Limits</h2>
   <p>All of this comes from the game's own assumptions. None of it is a measurement of a real practice or hospital. The town follows Dutch rates for ages, illness, referrals and natural deaths. The prices and what the tools do are mine, so the game compares choices and does not forecast.</p>
+  <p>I work in Big Tech, so a bias towards AI should be assumed in the choices above.</p>
   <p>The game leaves things out. It has no bill for leaving a supplier, it does not say who is liable when a tool gets something wrong, and it is one town, so hospitals cannot work together. The background section argues that those matter, and the game does not test them.</p>
   <p>The <a href="game/#where-the-numbers-come-from">game page</a> says where each game number comes from, and <a href="sources/">Sources</a> lists the real figures, including the <a href="sources/#news">news reports from November 2026</a> behind missions 4 and 5.</p>
 </section>
