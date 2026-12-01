@@ -503,14 +503,21 @@ details.sens summary { cursor: pointer; font-weight: 700; }
 @media (min-width: 52rem) { #how-it-plays .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #how-it-plays .cases + .small { margin-top: 1rem; }
 
-/* The ten missions on the home page (December 2026) */
-.advent .missions { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.advent .missions li > * { display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 10px 12px; border: 3px solid currentColor; text-decoration: none; color: inherit; box-sizing: border-box; }
-.advent .missions b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; background: #c0392b; color: #fff; font: 400 1.5rem/1 "VT323", monospace; }
-.advent .missions strong { display: block; }
-.advent .missions a:hover, .advent .missions a:focus-visible { background: #fff3d6; }
-.advent .missions .soon { opacity: 0.6; }
-.advent .missions .soon > div { border-style: dashed; }
-.advent .missions .soon b { background: #777; }
-@media (max-width: 640px) { .advent .missions { grid-template-columns: 1fr; } }
-.advent .missions em.meter { display: block; margin-top: 4px; font-style: normal; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.75; }
+/* The Christmas banner at the top of the home page (December 2026): the ten missions, compact */
+.xmas { width: 100%; background: #173524; color: #fff4d6; border-bottom: 8px solid #c0392b; padding: 1.5rem 0 1.75rem; }
+.xmas-in { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; align-items: center; }
+.xmas .kicker { color: #ffd76a; margin: 0 0 0.3rem; }
+.xmas h2 { margin: 0 0 0.5rem; color: #fff; font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
+.xmas p { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.5; }
+.xmas .cta { margin: 0; }
+.xmas .button.big { background: #c0392b; color: #fff; border-color: #7a1f14; }
+.xmas .button.big:hover, .xmas .button.big:focus-visible { background: #a02e22; }
+.xmas-pic .cardpic, .xmas-pic img { display: block; width: 100%; height: auto; }
+.xmas-pic img { border: 4px solid #0c1f15; image-rendering: auto; }
+.xmas .missions { list-style: none; max-width: 1160px; margin: 1.5rem auto 0; padding: 0 1.25rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.xmas .missions a { display: flex; gap: 10px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 8px 10px; background: #fff8e6; color: #2a1a0c; border: 2px solid #ffd76a; text-decoration: none; }
+.xmas .missions a:hover, .xmas .missions a:focus-visible { background: #fff; }
+.xmas .missions b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; background: #c0392b; color: #fff; font: 400 1.4rem/1 "VT323", monospace; }
+.xmas .missions strong { display: block; font-size: 0.95rem; line-height: 1.25; }
+.xmas .missions em { display: block; margin-top: 3px; font-style: normal; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+@media (max-width: 900px) { .xmas-in { grid-template-columns: 1fr; gap: 1rem; } .xmas .missions { grid-template-columns: repeat(2, 1fr); } }
