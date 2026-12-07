@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Background · Cammelot</title>
+<meta name="description" content="The Dutch care figures and policy behind Cammelot: staff shortages, waiting times, the money for AI tools, what is known about AI scribes, and the 2026 attack on a hospital software supplier.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://cammelot.org/background/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cammelot">
+<meta property="og:title" content="Background · Cammelot">
+<meta property="og:description" content="The Dutch care figures and policy behind Cammelot: staff shortages, waiting times, the money for AI tools, what is known about AI scribes, and the 2026 attack on a hospital software supplier.">
+<meta property="og:url" content="https://cammelot.org/background/">
+<meta property="og:image" content="https://cammelot.org/img/og-game.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Background · Cammelot: a pixel-art picture of Cammelot with the page title">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Background · Cammelot">
+<meta name="twitter:description" content="The Dutch care figures and policy behind Cammelot: staff shortages, waiting times, the money for AI tools, what is known about AI scribes, and the 2026 attack on a hospital software supplier.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-background">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#3f2615" d="M5 1h6v1H5zM4 2h1v2H4zM11 2h1v2h-1zM1 4h14v1H1zM0 5h1v8H0zM15 5h1v8h-1zM1 13h14v1H1z"/><path fill="#b5523b" d="M1 5h14v8H1z"/><path fill="#d9744f" d="M1 5h14v1H1z"/><path fill="#fff8e6" d="M5 6h6v6H5z"/><path fill="#3f9a52" d="M7 7h2v4H7zM6 8h4v2H6z"/></svg><span>Cammelot</span></a>
+    <nav aria-label="Main"><ul><li><a class="button play" href="../minister/">Play</a></li><li><a href="../game/">How the model works</a></li><li><a href="../background/" aria-current="page">Background</a></li><li><a href="../about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="prose" id="why" aria-labelledby="why-title">
+  <h1 id="why-title">Background</h1>
+  <p>Most published work on AI in healthcare evaluates one tool at one step. A scribe saves a GP minutes on notes, or a triage tool takes calls off the assistant. It rarely reports what happens to the same patients at the next step.</p>
+  <p>The measured effects at that one step are modest. The largest study so far compared about 1,800 clinicians who used an AI scribe with 6,770 who did not, in five US hospitals. The users spent 16 minutes a day less on notes and saw half a patient more a week. It compares two groups, so it does not show that the scribe caused the difference. Twelve Dutch GPs saved 43 seconds of writing per consult, and their consults did not get shorter.</p>
+  <ul class="stats" aria-label="What two studies of AI scribes measured">
+    <li><b>16 min</b><span>less on notes a day (US, 2026)</span></li>
+    <li><b>+½</b><span>patient visit a week (same study)</span></li>
+    <li><b>43 s</b><span>less writing per consult (12 Dutch GPs)</span></li>
+    <li><b>0</b><span>change in how long their consults took</span></li>
+  </ul>
+  <p class="small">These were measured in real practices, not in the game, and the studies are listed under <a href="../sources/#scribes">Sources</a>.</p>
+  <p>Funding follows the same unit. From 2027 the Dutch care agreement AZWA puts €600 million, paid through the insurers, into six kinds of tool, among them digital triage, voice-driven reporting and capacity planning. A care provider applies for one of them and is paid on what that tool saves inside its own organisation, such as seconds per consult or hours of staff time. The plans do pay for training and for changing how the work is done. None of them is judged on whether the patient's whole path, from the GP to treatment in the hospital, gets shorter.</p>
+  <p>A patient goes from the GP to a referral, to the hospital's list, to treatment. Speeding up a step shortens the whole path only when that step is the slowest one. Otherwise the work piles up at the next step, and a faster GP can make the hospital's line longer. In the Netherlands the long wait is at the hospital. In 2025 just over half of the waits for a first outpatient visit were longer than the agreed four weeks.</p>
+  <figure class="chartfig storyfig">
+    <svg class="chart path" id="chart-path" viewBox="0 0 640 184" role="img" aria-labelledby="chart-path-t"><title id="chart-path-t">The path a patient takes: GP practice, referral, hospital list, treatment. The AI scribe and the triage agent work at the GP practice, the scheduling agent at the hospital list and treatment, and the record link runs from the GP practice to the hospital list. The long wait is at the hospital list.</title><g class="tool"><path d="M4 44H136"/><path d="M4 39v10M136 39v10"/><text x="70" y="35" text-anchor="middle">AI scribe, triage agent</text></g><g class="tool"><path d="M342 44H643"/><path d="M342 39v10M643 39v10"/><text x="492.5" y="35" text-anchor="middle">Scheduling agent</text></g><g class="tool"><path d="M4 170H474"/><path d="M4 165v10M474 165v10"/><text x="239" y="161" text-anchor="middle">Record link: the hospital reads the GP's notes</text></g><g class="step"><rect x="4" y="64" width="132" height="62"/><text class="head" x="70" y="90" text-anchor="middle">GP practice</text><text class="sub" x="70" y="110" text-anchor="middle">consult</text></g><g class="step"><rect x="173" y="64" width="132" height="62"/><text class="head" x="239" y="90" text-anchor="middle">Referral</text><text class="sub" x="239" y="110" text-anchor="middle">letter to the hospital</text></g><g class="bad"><rect x="342" y="64" width="132" height="62"/><text class="head" x="408" y="90" text-anchor="middle">Hospital list</text><text class="sub" x="408" y="110" text-anchor="middle">the long wait</text></g><g class="step"><rect x="511" y="64" width="132" height="62"/><text class="head" x="577" y="90" text-anchor="middle">Treatment</text><text class="sub" x="577" y="110" text-anchor="middle">specialist</text></g><path class="arr" d="M141 95h23m-7 -6l7 6l-7 6"/><path class="arr" d="M310 95h23m-7 -6l7 6l-7 6"/><path class="arr" d="M479 95h23m-7 -6l7 6l-7 6"/></svg>
+    <figcaption>The path a patient takes, and where the game's tools work. Most of the tools that get funded work at the GP practice. The long wait is two steps further on.</figcaption>
+  </figure>
+  <p>Changing the whole path requires the GP's and the hospital's systems to work together, which adds IT to depend on. Dutch care already relies on few suppliers. One company's record system runs in about three of every four hospitals, and in 2021 the competition authority ACM called being locked in to such a supplier a central problem. Recent attacks have come in through suppliers. In 2025 Z-CERT counted three ransomware incidents at Dutch care institutions and about ten at their suppliers. In April 2026 ransomware at that record-system company led eleven hospitals to take their patient portals offline as a precaution, and the company later told its customers that patient data had been stolen.</p>
+  <figure class="chartfig storyfig">
+    <svg class="chart params" id="chart-suppliers" viewBox="-4 0 568 90" role="img" aria-labelledby="chart-suppliers-t"><title id="chart-suppliers-t">Record systems in Dutch hospitals at the start of 2026: one supplier has 76% of hospitals, a second 16%, others 8%.</title><g class="bad"><rect x="0" y="8" width="424" height="34"/></g><g class="bar"><rect x="426" y="8" width="88" height="34"/></g><g class="ghost"><rect x="516" y="8" width="43" height="34"/></g><g class="lg bad"><rect x="0" y="62" width="16" height="16"/><text x="24" y="76">76% one supplier</text></g><g class="lg bar"><rect x="190" y="62" width="16" height="16"/><text x="214" y="76">16% a second</text></g><g class="lg ghost"><rect x="380" y="62" width="16" height="16"/><text x="404" y="76">8% others</text></g></svg>
+    <figcaption>Whose record system Dutch hospitals used at the start of 2026, by a count of M&amp;I/Partners. <a href="../sources/#ransomware">Sources</a></figcaption>
+  </figure>
+  <p>A board that wants to change the whole path therefore receives its money one tool at a time, and each tool adds a supplier it then depends on. I have not found this combination of funding per tool and dependence on suppliers described in any report, so it is my own interpretation. Cammelot was built to test what it does to the waiting lists of one town.</p>
+</section>
+
+<section class="prose">
+  <p><a class="button" href="../minister/">Play in your browser</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p><strong>Cammelot is a game built on a synthetic model.</strong> The town, its people and its care group are invented, and it is not a forecast and not medical advice.</p>
+    <p>The game code is licensed AGPL-3.0 and the data and text CC BY 4.0, although the code is not public yet. The pixel art in the game is by LimeZu, as listed under <a href="../about/#credits">credits and licences</a>.</p>
+    <p>Made by Simone Cammel. <a href="../sources/">Sources</a> · <a href="../press/">Press kit</a></p>
+  </div>
+</footer>
+</body>
+</html>
