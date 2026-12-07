@@ -40,7 +40,7 @@
       <p class="kicker">Ready to play? A free game in your browser</p>
       <!-- Headline chosen by the owner, 12 Nov 2026. -->
       <h1 id="hero-title">Everyone seems to know how to <em>do</em> AI in healthcare</h1>
-      <p class="sub">In this simulation game you are the board of a made-up Dutch GP practice and hospital. You hire staff and buy AI and IT one measure at a time, and the game compares your town with the same town where nothing changed.</p>
+      <p class="sub">In this simulation game you are the board of a made-up Dutch GP practice and hospital. People in the town wait about a week for the GP, and many wait longer than the agreed four weeks for the hospital. You hire staff and buy AI and IT one measure at a time, and the game compares your town with the same town where nothing changed.</p>
       <p class="cta"><a class="button big" href="minister/">▶ Play now</a> <a class="button alt" href="game/">How the model works</a></p>
       <p class="small">Made by Simone Cammel as a synthetic model, which makes it a way to compare choices and not a forecast. The game is free, needs no account and plays best on a laptop, although it also works on a phone.</p>
     </div>
@@ -55,11 +55,11 @@
   <h2 id="how-it-plays-title">How it plays</h2>
   <div class="playgrid">
     <ol class="steps">
-      <li><strong>Pick a mission.</strong> Each has one goal and covers one year of town time, which takes about four minutes to play.</li>
-      <li><strong>Look around.</strong> Click a resident to see which GP they have and what they are waiting for. Three advisors along the top watch the money, the waits and the IT.</li>
-      <li><strong>Decide.</strong> Hire doctors, buy an AI scribe, build a record link between the GP and the hospital. Everything is paid from the insurer contracts and takes time to work. Once a season the board meets and settles what the advisors disagree about.</li>
-      <li><strong>Compare.</strong> The game runs day by day and can be paused or sped up. The main figures have Ghost Cammelot's beside them in grey. Ghost Cammelot is the same town with the same flu winters, where nobody acts.</li>
-      <li><strong>Replay.</strong> The end card gives up to three stars and replays the town with one change at a time, which shows what each choice did.</li>
+      <li><strong>A mission</strong> covers one year of town time and takes about four minutes. Its goal is a list of four or five figures, such as the wait for a GP, of which you have to reach all but one.</li>
+      <li><strong>Four or five decisions</strong> come to the board during that year. Marieke (money), Ruud (care) and Yara (IT) each say what they would do, and they do not agree.</li>
+      <li><strong>The town</strong> can be looked at before you answer. Clicking the practice, the hospital or a resident shows who is waiting and why.</li>
+      <li><strong>Ghost Cammelot</strong> is the same town with the same flu winters, where nobody acts. The main figures have its figures beside them in grey.</li>
+      <li><strong>The ending</strong> is the next day's Cammelot Courant about your town, with three residents you followed, and a list of what each decision did.</li>
     </ol>
     <div class="playloop"><div class="loop"><video src="img/hero.webm" poster="img/hero.png" width="640" height="360" autoplay muted loop playsinline preload="metadata" aria-label="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen."></video><img src="img/hero.png" width="640" height="360" alt="Case 1 in motion: residents walk past De Brink GP practice in the pixel-art town, with speech bubbles over their heads for feeling ill, waiting and being seen." class="poster"></div></div>
   </div>
@@ -101,7 +101,7 @@
 <section class="prose" id="why" aria-labelledby="why-title">
   <h2 id="why-title">Background</h2>
   <p>Most published work on AI in healthcare evaluates one tool at one step. A scribe saves a GP minutes on notes, or a triage tool takes calls off the assistant. It rarely reports what happens to the same patients at the next step.</p>
-  <p>The measured effects at that one step are modest. In the largest study so far, across five US hospitals, clinicians with an AI scribe spent 16 minutes a day less on notes and saw half a patient more a week. Twelve Dutch GPs saved 43 seconds of writing per consult, and their consults did not get shorter.</p>
+  <p>The measured effects at that one step are modest. The largest study so far compared about 1,800 clinicians who used an AI scribe with 6,770 who did not, in five US hospitals. The users spent 16 minutes a day less on notes and saw half a patient more a week. It compares two groups, so it does not show that the scribe caused the difference. Twelve Dutch GPs saved 43 seconds of writing per consult, and their consults did not get shorter.</p>
   <ul class="stats" aria-label="What two studies of AI scribes measured">
     <li><b>16 min</b><span>less on notes a day (US, 2026)</span></li>
     <li><b>+½</b><span>patient visit a week (same study)</span></li>
@@ -127,7 +127,7 @@
   <div class="split-text">
     <h2 id="from-simulation-title">From a simulation to a game</h2>
     <p>The first Cammelot, in April 2026, was a simulation to watch. It had 45 residents, three GPs and a hospital, and a switch between the care system as it is and one rebuilt around AI. With the switch on, the waiting lists shrank.</p>
-    <p>The most common response was a question about the route between the two states. No care system is rebuilt in one step. Someone decides what to buy first, from one year's budget, while the hospital list keeps growing, and each choice changes what the next one can do.</p>
+    <p>The most common response was a question about the route between the two states. Someone decides what to buy first, from one year's budget, while the hospital list keeps growing, and each choice changes what the next one can do.</p>
     <p>This version therefore gives those decisions to the player, one after another. The player is the board, and the game reports what each decision does to the people waiting.</p>
   </div>
   <figure class="shot side"><span class="frame"><img src="img/first-sim.png" width="800" height="470.5" alt="The first Cammelot: a pixel-art town map with named residents, a hospital and three GP practices, a bar along the top with a switch between IST and SOLL, and a resident's dossier on the right." loading="lazy"></span><figcaption>The first version, with a switch between today's care (IST) and an AI-native version (SOLL). Its settings, such as 30% of GP time on paperwork, were my assumptions.</figcaption></figure>
@@ -142,15 +142,15 @@
   <h3>How a tool's effect is modelled</h3>
   <p>A tool changes one rate at one step of the patient's path, and the rest follows from the queues.</p>
   <ul>
-    <li>The AI scribe lowers the share of GP time spent on paperwork from 30% to 25%, and by default the GPs use that time for more consults. Both figures are worked out from a survey and a trial.</li>
-    <li>The record link cuts the referrals that arrive at the hospital without the GP's notes from 15 in 100 to 3, once every GP file in it is complete.</li>
+    <li>The AI scribe lowers the share of GP time spent on paperwork from 30% to 25%, and by default the GPs use that time for more consults. Both figures are worked out from a survey and a trial. That the time becomes consults is my assumption: among the twelve Dutch GPs the consults did not get shorter.</li>
+    <li>The record link cuts the referrals that arrive at the hospital without the GP's notes from 15 in 100 to 3, once every GP file in it is complete. Both figures are mine; I found no Dutch count of referrals that arrive without the GP's notes.</li>
     <li>The scheduling agent adds 30% to what the hospital can treat. This figure is mine, and the game page also reports the results at 10% and at 2%.</li>
     <li>The triage agent decides which callers need the GP. It misses 2% of serious cases at the start and more in each year that nobody checks its calls.</li>
   </ul>
   <h3>What slows a tool down</h3>
   <p>No tool works at full strength on its first day. Staff start at about 30% of the effect and reach all of it after 120 days. A tool that works inside the hospital's systems also waits for the IT team and for the hospital's next release, and every tool comes from a supplier with its own link into the computers, through which an attack can come in.</p>
   <h3>Where the numbers come from</h3>
-  <p>Of the game's 266 settings, 14 are taken from a named source, 10 are worked out from a real figure and 242 I picked for play, such as prices and most of what the tools do. The results are therefore comparisons between choices under these assumptions. One assumption matters most in case 1, namely that the extra patients a GP sees are referred as often as the others. <a href="game/">How the model works</a> lists every setting with its tag.</p>
+  <p>Of the game's 266 settings, 14 are taken from a named source, 10 are worked out from a real figure and 242 I picked for play, such as prices and most of what the tools do. The results are therefore comparisons between choices under these assumptions. One assumption matters most in case 1, namely that the extra patients a GP sees are referred as often as the others. The <a href="model/">model card</a> has all of them as a file to download, with what the model was checked against and where it is weak.</p>
   <h3>How a result is obtained</h3>
   <p>For each town the computer plays a few fixed plans in many simulated copies. A result below is the average over those copies, together with how often the plan went the other way. A player plays one of them.</p>
 </section>
@@ -173,9 +173,20 @@
       <tr><th scope="row">Record link and scheduling agent</th><td class="num"><span data-drp="waitingRoom.sched">1,743</span></td></tr>
     </tbody>
   </table>
+  <table>
+    <caption><a class="chip sim" href="game/#ai-tools">Simulated</a> The same runs with a weaker scheduling agent, in months that people spent on the hospital's list past the limit. The 30% is mine; 2% is what the national model plan for capacity planning aims for.</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Months past the limit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nothing done</th><td class="num"><span data-dr="waitingRoom.nothing">6,667</span></td></tr>
+      <tr><th scope="row">Record link only</th><td class="num"><span data-dr="waitingRoom.record">3,738</span></td></tr>
+      <tr><th scope="row">Record link and an agent that adds 30%</th><td class="num"><span data-dr="waitingRoom.sched">2,138</span></td></tr>
+      <tr><th scope="row">Record link and an agent that adds 10%</th><td class="num"><span data-drs="sched10.sched">3,111</span></td></tr>
+      <tr><th scope="row">Record link and an agent that adds 2%</th><td class="num"><span data-drs="sched2.sched">4,897</span></td></tr>
+    </tbody>
+  </table>
 </div>
 <section class="prose" id="results-cases" aria-labelledby="results-cases-title">
-  <p><strong>In the game, the record link cut the number of people who waited too long more than any AI tool on its own.</strong> The scribe alone left slightly more waits than doing nothing, because the GPs refer the extra people they see to the same hospital. These are game figures from effects I picked, and the <a href="game/#ai-tools">game page</a> describes how they were counted and what remains of them with weaker effects.</p>
+  <p><strong>In the game, the record link cut the number of people who waited too long more than any AI tool on its own.</strong> The scribe alone left about as many waits as doing nothing; the difference between the two is too small to call. The result for the scheduling agent rests on the 30% I gave it: at the 2% the national model plan aims for, the record link with the agent left more overdue waiting than the record link alone. These are game figures from effects I picked, and the <a href="game/#ai-tools">game page</a> describes how they were counted and what remains of them with weaker effects.</p>
   <h3 id="results-cases-title">One change at a time in each case</h3>
   <p>Each of the four cases was also played by the computer in a set of simulated towns, with a few fixed plans per case. Case 1 was played in 30 towns with one change on the first day.</p>
   <ul>
