@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Model card · Cammelot</title>
-<meta name="description" content="What the Cammelot model is, what it was checked against and where it is weak. With all its settings as a file to download.">
+<meta name="description" content="What the Cammelot model is, how it was calibrated and what its limitations are. With all its parameters as a file to download.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cammelot">
 <meta property="og:title" content="Model card · Cammelot">
-<meta property="og:description" content="What the Cammelot model is, what it was checked against and where it is weak. With all its settings as a file to download.">
+<meta property="og:description" content="What the Cammelot model is, how it was calibrated and what its limitations are. With all its parameters as a file to download.">
 <meta property="og:url" content="https://cammelot.org/model/">
 <meta property="og:image" content="https://cammelot.org/img/og-game.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Model card · Cammelot: a pixel-art picture of Cammelot with the page title">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Model card · Cammelot">
-<meta name="twitter:description" content="What the Cammelot model is, what it was checked against and where it is weak. With all its settings as a file to download.">
+<meta name="twitter:description" content="What the Cammelot model is, how it was calibrated and what its limitations are. With all its parameters as a file to download.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -36,42 +36,41 @@
 <main id="main">
 <section class="prose">
   <h1>Model card</h1>
-  <p class="lead">This page is for a reader who wants to judge the model behind the game before believing anything it shows. It says what the model is, what it was checked against and where it is weak.</p>
+  <p class="lead">This page is for readers who want to assess the model behind the game. It describes what the model is, how it was calibrated and what its limitations are.</p>
 </section>
 
 <section class="prose" id="what">
-  <h2>What it is</h2>
-  <p>Cammelot is a queueing model of one made-up Dutch town of 5,000 residents. A resident who falls ill waits for the GP, is sometimes referred, and then waits for a first hospital visit and for treatment. The GPs and specialists each see a limited number of people a day. The model moves one day at a time, and a town is fixed by its starting number, so the same town can be played twice with the same people falling ill on the same days.</p>
-  <p>It was made to compare choices under stated assumptions, for example an AI scribe at the practice against a link between the GP's and the hospital's records. It is not a forecast and not a clinical tool. The AI tools in it are simple rules with error rates I picked. The game makes no calls to a language model.</p>
+  <h2>Model description</h2>
+  <p>Cammelot is a queueing model of a fictional Dutch town of 5,000 residents. A resident who falls ill waits for the GP, may be referred, and then waits for a first hospital visit and for treatment. GPs and specialists have a fixed capacity per day. The model advances one day at a time, and a town is determined by its seed, so the same town can be played twice with the same people falling ill on the same days.</p>
+  <p>It was built to compare decisions under stated assumptions. It is not a forecast and not a clinical tool. The AI tools in it are simple rules with error rates that I chose myself. The game makes no calls to a language model.</p>
 </section>
 
 <section class="prose" id="settings">
-  <h2>What goes in</h2>
-  <p>The model has 266 settings. 14 are taken from a named source, 10 are worked out from a real figure, and 242 I picked for play. The last group holds most of what decides a result: prices, what each tool does, how much time the hospital has.</p>
-  <p><a class="button" href="../model/settings.csv">Download all settings (CSV)</a></p>
-  <p>The file has one row per setting with its value, its tag, a note on what it does and where it comes from. Settings read in someone else's summary and not at the publisher are marked.</p>
+  <h2>Parameters</h2>
+  <p>The model has 266 parameters: 14 are taken from a named source, 10 are derived from a published figure, and 242 are my own choices. The last group determines most outcomes: prices, the effect of each tool and the hospital's capacity.</p>
+  <p><a class="button" href="../model/settings.csv">Download all parameters (CSV)</a></p>
+  <p>The file has one row per parameter, with its value, its tag, a note on its function and its source. Parameters that I read in someone else's summary and not at the publisher are marked.</p>
 </section>
 
 <section class="prose" id="checked">
-  <h2>What it was checked against</h2>
-  <p>Two things, both about the town and not about the tools.</p>
+  <h2>Calibration</h2>
+  <p>The town was checked against two Dutch rates. The tools were not checked against anything.</p>
   <ul>
     <li>Deaths: with nothing done, <span data-cal="afterDeaths">16</span> in 1,000 residents die each year, over ten years in three test towns. A Dutch town with the same ages would lose <span data-cal="afterTarget">15.6</span>.</li>
     <li>Referrals: the GPs send <span data-cal="afterReferrals">386</span> referrals per 1,000 residents a year, against <span data-cal="afterReferralsTarget">368</span> at Nivel's rate for the same ages.</li>
   </ul>
-  <p>It was not checked against the waiting list of a real practice or hospital, and nobody outside the project has reviewed the settings. Of everything on this page, that is the largest gap.</p>
+  <p>The model was not checked against the waiting list of an actual practice or hospital, and nobody outside the project has reviewed the parameters. This is the largest gap on this page.</p>
 </section>
 
 <section class="prose" id="weak">
-  <h2>Where it is weak</h2>
+  <h2>Limitations</h2>
   <ul>
     <li>The scribe's saved time becomes consults by default. Among twelve Dutch GPs the consults did not get shorter.</li>
     <li>The extra patients a GP sees are referred as often as the others. I have no figure for that.</li>
     <li>The GPs in the model rarely reach the point of dropping out. Dutch practices report more strain than that.</li>
     <li>The hospital's capacity is the specialists' time, with nurses and rooms as the only other limits. Operating theatres, beds and anaesthetists are not modelled.</li>
-    <li>Healthy years lost while waiting use a flat amount per month, taken from an English study of two operations that says the loss does not grow in a straight line.</li>
     <li>The game counts each resident's own wait. The NZa measures the time until the third free appointment.</li>
-    <li>The record link's effect, 15 referrals in 100 without the GP's notes brought down to 3, is mine. I found no Dutch count.</li>
+    <li>The record link's effect, 15 referrals in 100 without the GP's notes brought down to 3, is my own. I found no Dutch data.</li>
     <li>It is one town with one practice and one hospital, under one board. Real hospitals and practices are separate organisations and can send patients to each other.</li>
     <li>I work in Big Tech, so a bias towards AI should be assumed in the choices.</li>
   </ul>
