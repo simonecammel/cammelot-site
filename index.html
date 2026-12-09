@@ -69,7 +69,7 @@
   <div class="split-text">
     <h2 id="from-simulation-title">From a simulation to a game</h2>
     <p>The first version of Cammelot, published in April 2026, was a simulation without a player. It had 45 residents, three GPs and a hospital, and it compared the current care system (IST) with one rebuilt around AI (SOLL). In the AI-native version the waiting lists shrank.</p>
-    <p>The most common response was a question about the route between the two states. Someone decides what to buy first, from one year's budget, while the hospital list keeps growing, and each choice changes what the next one can do.</p>
+    <p>What it did not show is how an organisation gets from the one to the other. Boards have limited budgets and plenty to do to keep the ship afloat, so innovation often comes on top of daily operations, in place of an end-to-end modernisation of the system.</p>
     <p>In this version the player therefore takes the board's decisions one at a time, and the game reports the effect of each on the people who are waiting.</p>
   </div>
   <figure class="shot side"><span class="frame"><img src="img/first-sim.png" width="800" height="470.5" alt="The first Cammelot: a pixel-art town map with named residents, a hospital and three GP practices, a bar along the top with a switch between IST and SOLL, and a resident's dossier on the right." loading="lazy"></span><figcaption>The first version, with a switch between today's care (IST) and an AI-native version (SOLL). Its parameters, such as 30% of GP time on administration, were my assumptions.</figcaption></figure>
@@ -92,58 +92,27 @@
   <h3>What slows a tool down</h3>
   <p>No tool has its full effect on the first day. Adoption starts at about 30% of the effect and reaches all of it after 120 days. A tool that runs inside the hospital's systems also waits for the IT team and for the hospital's next release. Every tool comes from a supplier with its own connection to the systems, which is one more route for an attack.</p>
   <h3>Where the numbers come from</h3>
-  <p>The game has 266 parameters: 14 are taken from a named source, 10 are derived from a published figure, and 242 are my own choices, such as prices and most tool effects. The results are therefore comparisons between choices under these assumptions. The assumption with the largest effect, in the town of missions 1 to 4, is that the extra patients a GP sees are referred as often as the others. All parameters can be downloaded from the <a href="model/">model card</a>, which also describes what the model was checked against and where it is weak.</p>
-  <h3>How a result is obtained</h3>
-  <p>For each town a few fixed plans are simulated in many copies of the town. Each result below is the mean over those copies, together with how often the plan had the opposite effect. A player plays one copy.</p>
+  <p>The game has 266 parameters: 14 are taken from a named source, 10 are derived from a published figure, and 242 are my own choices, such as prices and most tool effects. The outcome of a mission is therefore a comparison between choices under these assumptions. The assumption with the largest effect, in the town of missions 1 to 4, is that the extra patients a GP sees are referred as often as the others. All parameters can be downloaded from the <a href="model/">model card</a>, which also describes what the model was checked against and where it is weak.</p>
 </section>
 
-<section class="prose" id="found" aria-labelledby="found-title">
-  <h2 id="found-title">Results so far</h2>
-  <p>These results come from the computer playing the game, not from people playing it. The computer was given a few fixed plans, for example to buy the AI scribe on the first day and do nothing else, and it played each plan in many copies of a town that differ only in chance. Two sets of runs are reported here.</p>
-  <h3>Ten years in the busiest town</h3>
-  <p>The town with the full waiting room was played sixty times for ten years with each plan. The table gives how often a resident's wait for the hospital went past the agreed limit, as the mean of those sixty runs. One person can count more than once in ten years.</p>
+<section class="prose" id="decisions" aria-labelledby="decisions-title">
+  <h2 id="decisions-title">What a decision changes</h2>
+  <p>Every decision in a mission changes one or more parameters of the model, and the targets follow from those. The parameters fall into four groups: demand (who falls ill, calls or registers), capacity (how many patients a GP or the hospital can see, and how much of the day goes to administration), the effect of a tool (the time it saves, the mistakes it makes and how much the staff use it) and money. One example from each mission:</p>
 </section>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Waits past the agreed limit by plan">
+<div class="table-wrap" tabindex="0" role="region" aria-label="One decision per mission and what it changes in the model">
   <table>
-    <caption><a class="chip sim" href="game/#ai-tools">Simulated</a> Waits for the hospital past the agreed limit in ten years, among all 5,000 residents, mean of 60 runs per plan.</caption>
-    <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Waits past the limit</th></tr></thead>
+    <thead><tr><th scope="col">Mission</th><th scope="col">Decision</th><th scope="col">What changes in the model</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Nothing done (Ghost Cammelot)</th><td class="num"><span data-drp="waitingRoom.nothing">12,105</span></td></tr>
-      <tr><th scope="row">AI scribe only</th><td class="num"><span data-drp="waitingRoom.scribe">12,124</span></td></tr>
-      <tr><th scope="row">Record link only</th><td class="num"><span data-drp="waitingRoom.record">6,109</span></td></tr>
-      <tr><th scope="row">Record link and triage agent</th><td class="num"><span data-drp="waitingRoom.recTriage">7,230</span></td></tr>
-      <tr><th scope="row">Record link and scheduling agent</th><td class="num"><span data-drp="waitingRoom.sched">1,743</span></td></tr>
-    </tbody>
-  </table>
-  <table>
-    <caption><a class="chip sim" href="game/#ai-tools">Simulated</a> The same runs with a weaker scheduling agent, in months that people spent on the hospital's list past the limit. The 30% is mine; 2% is what the national model plan for capacity planning aims for.</caption>
-    <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Months past the limit</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Nothing done</th><td class="num"><span data-dr="waitingRoom.nothing">6,667</span></td></tr>
-      <tr><th scope="row">Record link only</th><td class="num"><span data-dr="waitingRoom.record">3,738</span></td></tr>
-      <tr><th scope="row">Record link and an agent that adds 30%</th><td class="num"><span data-dr="waitingRoom.sched">2,138</span></td></tr>
-      <tr><th scope="row">Record link and an agent that adds 10%</th><td class="num"><span data-drs="sched10.sched">3,111</span></td></tr>
-      <tr><th scope="row">Record link and an agent that adds 2%</th><td class="num"><span data-drs="sched2.sched">4,897</span></td></tr>
+      <tr><th scope="row">1</th><td>Introduce a patient stop until summer</td><td>The GPs have 12% more capacity for registered patients until day 180, and 10% less in the two months after. 120 newcomers find no GP. Income drops by €20k.</td></tr>
+      <tr><th scope="row">2</th><td>Fund two hours of training per GP</td><td>It costs €6k and two weeks of fewer consults. The GPs use the scribe more, and read its notes more carefully.</td></tr>
+      <tr><th scope="row">3</th><td>Let the agent tell callers that they can stay home</td><td>The assistants no longer confirm each call. The agent is wrong in 1 of 14 serious cases, against 1 of 50 when an assistant decides.</td></tr>
+      <tr><th scope="row">4</th><td>Hire agency nurses for the six closed beds</td><td>It costs €3k a week. The hospital's capacity goes from 88% back to 100%, and the insurers' budget is used up 25 days sooner.</td></tr>
+      <tr><th scope="row">5</th><td>Pay for weekly, tested copies of the record</td><td>It costs €20k a year. A restored copy misses a week of changes, where it would miss a month: 12 wrong medication lists against 45.</td></tr>
     </tbody>
   </table>
 </div>
-<section class="prose" id="results-cases" aria-labelledby="results-cases-title">
-  <p><strong>In the game, the record link cut the number of people who waited too long more than any AI tool on its own.</strong> The scribe alone left about as many waits as doing nothing; the difference between the two is too small to call. The result for the scheduling agent rests on the 30% I gave it: at the 2% the national model plan aims for, the record link with the agent left more overdue waiting than the record link alone. These are game figures from effects I picked, and how they were counted, and what remains of them with weaker effects, is described on the <a href="game/#ai-tools">game page</a>.</p>
-  <h3 id="results-cases-title">One change at a time</h3>
-  <p>The town of missions 1 to 4 was also played by the computer in 30 simulated towns, with one change on the first day.</p>
-  <ul>
-    <li><strong>The scribe</strong> on its own shortens the wait for the GP and does nothing for the hospital list. The GPs see more people and refer the extra ones to the same hospital, so that list gets longer. That the extra patients are referred as often as the others is my assumption.</li>
-  </ul>
-  <figure class="chartfig storyfig">
-    <svg class="chart diverge" id="chart-case1" viewBox="0 0 722 196" role="img" aria-labelledby="chart-case1-t"><title id="chart-case1-t">Case 1 in 30 simulated towns, one change on day 1, against the same town with nothing done. Only the AI scribe: wait for the GP −2.8 days, waits for the hospital past the limit +111. Only a third GP: wait for the GP −6.1 days, waits for the hospital past the limit +153. Only a third specialist: wait for the GP +1.5 days, waits for the hospital past the limit −806.</title><text class="lbl" x="180" y="67" text-anchor="end">Only the AI scribe</text><text class="lbl" x="180" y="107" text-anchor="end">Only a third GP</text><text class="lbl" x="180" y="147" text-anchor="end">Only a third specialist</text><text class="head" x="310" y="16" text-anchor="middle">Wait for the GP, days</text><text class="sub" x="302" y="34" text-anchor="end">← less</text><text class="sub" x="318" y="34">more →</text><path class="axis" d="M310 42V166"/><g class="good"><rect x="276.0845070422535" y="52" width="33.91549295774648" height="18"/><path class="whisk" d="M272.4507042253521 61H278.50704225352115"/><text class="val" x="316" y="68" text-anchor="start">−2.8</text></g><g class="good"><rect x="236.11267605633805" y="92" width="73.88732394366197" height="18"/><path class="whisk" d="M224 101H249.43661971830986"/><text class="val" x="316" y="108" text-anchor="start">−6.1</text></g><g class="bad"><rect x="310" y="132" width="18.169014084507044" height="18"/><path class="whisk" d="M325.7464788732394 141H330.59154929577466"/><text class="val" x="304" y="148" text-anchor="end">+1.5</text></g><text class="head" x="594" y="16" text-anchor="middle">Hospital waits past the limit</text><text class="sub" x="586" y="34" text-anchor="end">← less</text><text class="sub" x="602" y="34">more →</text><path class="axis" d="M594 42V166"/><g class="bad"><rect x="594" y="52" width="8.678181818181818" height="18"/><path class="whisk" d="M595.0945454545455 61H618.3927272727273"/><text class="val" x="588" y="68" text-anchor="end">+111</text></g><g class="bad"><rect x="594" y="92" width="11.961818181818183" height="18"/><path class="whisk" d="M596.5018181818182 101H617.1418181818182"/><text class="val" x="588" y="108" text-anchor="end">+153</text></g><g class="good"><rect x="530.9854545454546" y="132" width="63.01454545454546" height="18"/><path class="whisk" d="M508 141H570.6236363636364"/><text class="val" x="600" y="148" text-anchor="start">−806</text></g><text class="sub" x="190" y="190">Bar: the middle town. Line: 8 of every 10 towns fall inside it.</text></svg>
-    <figcaption><a class="chip sim" href="game/#where-the-numbers-come-from">Simulated</a> The town of missions 1 to 4 played by the computer in 30 towns, with one change on the first day, against the same town where nothing is done. The scribe and the extra GP shorten the wait for the GP and add waits at the hospital. Only the specialist shortens the hospital's.</figcaption>
-  </figure>
-  <ul>
-    <li><strong>The record link</strong> on its own cuts the waiting past the limit in most simulated towns, because referrals arrive with the GP's notes. A triage agent on top of it sends people on faster than the hospital can treat them.</li>
-    <li><strong>The software company.</strong> Backups that are kept offline and tested keep an attack short in every simulated town. Every tool the board buys is one more supplier with a way in, and in some towns a second attack comes in through one of them.</li>
-    <li><strong>The review desk</strong> did not confirm what I expected. I expected that a hospital which keeps its own copy of the patient data would get later tools working sooner, because each tool then needs less IT work. In a town this small it did not pay off. <span class="tendots" role="img" aria-label="3 of 10 towns"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> After three years the plan with the copy had less waiting in 3 of every 10 simulated towns, and in the other 7 it did not. It starts to pay off at about thirty small tools that only read data, and Cammelot Hospital buys about ten.</li>
-  </ul>
-  <p>For a real practice this means that minutes saved on notes are not money saved until they become consults, less overtime or a GP who stays. A trial of a scribe should therefore report three numbers before a second year is paid for: how many more people the practice saw, how many more it referred, and what the hospital's list did in the same months.</p>
+<section class="prose">
+  <p>These figures are my own choices unless a card says "Measured". Every decision card in the game states which of its figures are measured and which are mine.</p>
 </section>
 
 <section class="prose" id="limits" aria-labelledby="limits-title">
