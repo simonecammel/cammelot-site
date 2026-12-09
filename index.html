@@ -68,33 +68,33 @@
 <section class="split" id="from-simulation" aria-labelledby="from-simulation-title">
   <div class="split-text">
     <h2 id="from-simulation-title">From a simulation to a game</h2>
-    <p>The first Cammelot, in April 2026, was a simulation to watch. It had 45 residents, three GPs and a hospital, and a switch between the care system as it is and one rebuilt around AI. With the switch on, the waiting lists shrank.</p>
+    <p>The first version of Cammelot, published in April 2026, was a simulation without a player. It had 45 residents, three GPs and a hospital, and it compared the current care system (IST) with one rebuilt around AI (SOLL). In the AI-native version the waiting lists shrank.</p>
     <p>The most common response was a question about the route between the two states. Someone decides what to buy first, from one year's budget, while the hospital list keeps growing, and each choice changes what the next one can do.</p>
-    <p>This version therefore gives those decisions to the player, one after another. The player is the board, and the game reports what each decision does to the people waiting.</p>
+    <p>In this version the player therefore takes the board's decisions one at a time, and the game reports the effect of each on the people who are waiting.</p>
   </div>
-  <figure class="shot side"><span class="frame"><img src="img/first-sim.png" width="800" height="470.5" alt="The first Cammelot: a pixel-art town map with named residents, a hospital and three GP practices, a bar along the top with a switch between IST and SOLL, and a resident's dossier on the right." loading="lazy"></span><figcaption>The first version, with a switch between today's care (IST) and an AI-native version (SOLL). Its settings, such as 30% of GP time on paperwork, were my assumptions.</figcaption></figure>
+  <figure class="shot side"><span class="frame"><img src="img/first-sim.png" width="800" height="470.5" alt="The first Cammelot: a pixel-art town map with named residents, a hospital and three GP practices, a bar along the top with a switch between IST and SOLL, and a resident's dossier on the right." loading="lazy"></span><figcaption>The first version, with a switch between today's care (IST) and an AI-native version (SOLL). Its parameters, such as 30% of GP time on administration, were my assumptions.</figcaption></figure>
 </section>
 
 <section class="prose" id="tests" aria-labelledby="tests-title">
   <h2 id="tests-title">Method</h2>
   <h3>The town</h3>
-  <p>Cammelot has 5,000 residents whose ages, chronic conditions, GP visits, referrals and natural deaths follow Dutch rates. A resident who falls ill waits for the GP, is sometimes referred, and then waits for a first hospital visit and for treatment. The GPs and specialists can each see a limited number of people a day, and part of their day goes to paperwork.</p>
+  <p>Cammelot has 5,000 residents. Their ages, chronic conditions, GP visits, referrals and natural deaths follow Dutch rates. A resident who falls ill waits for the GP, may be referred, and then waits for a first hospital visit and for treatment. GPs and specialists have a fixed capacity per day, part of which goes to administration.</p>
   <h3>What is measured</h3>
-  <p>The outcome is the number of waits that go past the limit the Dutch care sector agreed on, which is 4 weeks for a first hospital visit and 7 weeks for treatment, counted over all 5,000 residents. Every figure is set against Ghost Cammelot, a copy of the town with the same people, the same flu winters and the same attacks on the same days, in which nobody hires or buys anything. Bad luck that hits both towns therefore cancels out. Chance inside one town remains, so a difference between two plans of under <span data-cal="oneTownNoise">10</span> months of overdue waiting is treated as too close to call.</p>
+  <p>The outcome measure is the number of waits that exceed the limit agreed in the Dutch care sector: 4 weeks for a first hospital visit and 7 weeks for treatment, counted over all 5,000 residents. Every figure is compared with Ghost Cammelot, a control town with the same residents, the same flu season and the same attacks on the same days, in which nobody hires or buys anything. Chance events that hit both towns therefore cancel out. Chance within one town remains, so a difference between two plans of less than <span data-cal="oneTownNoise">10</span> months of overdue waiting is treated as inconclusive.</p>
   <h3>How a tool's effect is modelled</h3>
-  <p>A tool changes one rate at one step of the patient's path, and the rest follows from the queues.</p>
+  <p>Each tool changes one parameter at one step of the patient pathway. All further effects follow from the queues.</p>
   <ul>
-    <li>The AI scribe lowers the share of GP time spent on paperwork from 30% to 25%, and by default the GPs use that time for more consults. Both figures are worked out from a survey and a trial. That the time becomes consults is my assumption: among the twelve Dutch GPs the consults did not get shorter.</li>
-    <li>The record link cuts the referrals that arrive at the hospital without the GP's notes from 15 in 100 to 3, once every GP file in it is complete. Both figures are mine; I found no Dutch count of referrals that arrive without the GP's notes.</li>
-    <li>The scheduling agent adds 30% to what the hospital can treat. This figure is mine, and the game page also reports the results at 10% and at 2%.</li>
-    <li>The triage agent decides which callers need the GP. It misses 2% of serious cases at the start and more in each year that nobody checks its calls.</li>
+    <li>The AI scribe reduces the share of GP time spent on administration from 30% to 25%. Both figures are derived from a survey and a trial. By default the GPs use the time gained for extra consults; that is my assumption, since in the Dutch study of twelve GPs the consults did not get shorter.</li>
+    <li>The record link reduces the referrals that reach the hospital without the GP's notes from 15 to 3 in 100, once every GP file in it is complete. Both figures are my own; I found no Dutch data on referrals that arrive without the GP's notes.</li>
+    <li>The scheduling agent increases the hospital's treatment capacity by 30%. This figure is my own; the game page also reports the results at 10% and at 2%.</li>
+    <li>The triage agent decides which callers need the GP. It misses 2% of serious cases at the start, and more in each year in which nobody reviews its calls.</li>
   </ul>
   <h3>What slows a tool down</h3>
-  <p>No tool works at full strength on its first day. Staff start at about 30% of the effect and reach all of it after 120 days. A tool that works inside the hospital's systems also waits for the IT team and for the hospital's next release, and every tool comes from a supplier with its own link into the computers, through which an attack can come in.</p>
+  <p>No tool has its full effect on the first day. Adoption starts at about 30% of the effect and reaches all of it after 120 days. A tool that runs inside the hospital's systems also waits for the IT team and for the hospital's next release. Every tool comes from a supplier with its own connection to the systems, which is one more route for an attack.</p>
   <h3>Where the numbers come from</h3>
-  <p>Of the game's 266 settings, 14 are taken from a named source, 10 are worked out from a real figure and 242 I picked for play, such as prices and most of what the tools do. The results are therefore comparisons between choices under these assumptions. One assumption matters most in the town of missions 1 to 4, namely that the extra patients a GP sees are referred as often as the others. The <a href="model/">model card</a> has all of them as a file to download, with what the model was checked against and where it is weak.</p>
+  <p>The game has 266 parameters: 14 are taken from a named source, 10 are derived from a published figure, and 242 are my own choices, such as prices and most tool effects. The results are therefore comparisons between choices under these assumptions. The assumption with the largest effect, in the town of missions 1 to 4, is that the extra patients a GP sees are referred as often as the others. All parameters can be downloaded from the <a href="model/">model card</a>, which also describes what the model was checked against and where it is weak.</p>
   <h3>How a result is obtained</h3>
-  <p>For each town the computer plays a few fixed plans in many simulated copies. A result below is the average over those copies, together with how often the plan went the other way. A player plays one of them.</p>
+  <p>For each town a few fixed plans are simulated in many copies of the town. Each result below is the mean over those copies, together with how often the plan had the opposite effect. A player plays one copy.</p>
 </section>
 
 <section class="prose" id="found" aria-labelledby="found-title">
