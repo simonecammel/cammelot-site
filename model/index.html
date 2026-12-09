@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Model card · Cammelot</title>
-<meta name="description" content="What the Cammelot model is, what it was checked against, how its results change with weaker assumptions, and where it is weak. With all its settings as a file to download.">
+<meta name="description" content="What the Cammelot model is, what it was checked against and where it is weak. With all its settings as a file to download.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cammelot">
 <meta property="og:title" content="Model card · Cammelot">
-<meta property="og:description" content="What the Cammelot model is, what it was checked against, how its results change with weaker assumptions, and where it is weak. With all its settings as a file to download.">
+<meta property="og:description" content="What the Cammelot model is, what it was checked against and where it is weak. With all its settings as a file to download.">
 <meta property="og:url" content="https://cammelot.org/model/">
 <meta property="og:image" content="https://cammelot.org/img/og-game.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Model card · Cammelot: a pixel-art picture of Cammelot with the page title">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Model card · Cammelot">
-<meta name="twitter:description" content="What the Cammelot model is, what it was checked against, how its results change with weaker assumptions, and where it is weak. With all its settings as a file to download.">
+<meta name="twitter:description" content="What the Cammelot model is, what it was checked against and where it is weak. With all its settings as a file to download.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -36,7 +36,7 @@
 <main id="main">
 <section class="prose">
   <h1>Model card</h1>
-  <p class="lead">This page is for a reader who wants to judge the model behind the game before believing anything it shows. It says what the model is, what it was checked against, how far its results move when the assumptions are weaker, and where it is weak.</p>
+  <p class="lead">This page is for a reader who wants to judge the model behind the game before believing anything it shows. It says what the model is, what it was checked against and where it is weak.</p>
 </section>
 
 <section class="prose" id="what">
@@ -62,33 +62,6 @@
   <p>It was not checked against the waiting list of a real practice or hospital, and nobody outside the project has reviewed the settings. Of everything on this page, that is the largest gap.</p>
 </section>
 
-<section class="prose" id="weaker">
-  <h2>How the results move with weaker assumptions</h2>
-  <p>The town with the full waiting room was played sixty times for ten years with each plan. The figures are the months people spent on the hospital's list past the agreed limit.</p>
-  <table>
-    <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Months past the limit</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Nothing done</th><td class="num"><span data-dr="waitingRoom.nothing">6,667</span></td></tr>
-      <tr><th scope="row">Record link only</th><td class="num"><span data-dr="waitingRoom.record">3,738</span></td></tr>
-      <tr><th scope="row">Record link, and a scheduling agent that adds 30% (my figure)</th><td class="num"><span data-dr="waitingRoom.sched">2,138</span></td></tr>
-      <tr><th scope="row">The same with 10%</th><td class="num"><span data-drs="sched10.sched">3,111</span></td></tr>
-      <tr><th scope="row">The same with 2% (the national model plan's target)</th><td class="num"><span data-drs="sched2.sched">4,897</span></td></tr>
-      <tr><th scope="row">Record link that only brings missing notes down to 10 in 100</th><td class="num"><span data-drs="lost10.record">5,907</span></td></tr>
-    </tbody>
-  </table>
-  <p>The order of the plans therefore depends on my figures. At 30% the scheduling agent is the best thing the board can buy, and at 2% it is worse than the record link alone. With a record link that works less well, the link is not far from doing nothing.</p>
-  <p>Chance inside one town also moves the result. A difference between two plans of under <span data-cal="oneTownNoise">10</span> months is treated as too close to call.</p>
-</section>
-
-<section class="prose" id="surprised">
-  <h2>What I did not expect</h2>
-  <ul>
-    <li>Over ten years the AI scribe on its own left about as many waits past the limit as doing nothing (<span data-drp="waitingRoom.scribe">12,124</span> against <span data-drp="waitingRoom.nothing">12,105</span>).</li>
-    <li>A triage agent on top of the record link left more months of overdue waiting in 41 of the 60 towns, because it sends people on faster than the hospital can treat them.</li>
-    <li>I expected a hospital that keeps its own copy of the patient data to get later tools working sooner. In a town this small it had less waiting in 3 of every 10 simulated towns, and in the other 7 it did not.</li>
-  </ul>
-</section>
-
 <section class="prose" id="weak">
   <h2>Where it is weak</h2>
   <ul>
@@ -105,8 +78,8 @@
 </section>
 
 <section class="prose" id="repeat">
-  <h2>Repeating the runs</h2>
-  <p>Every result on this site comes from fixed starting numbers, and the site's figures are filled in from the run files each time it is built. The code is not public yet, so nobody else can repeat the runs today.</p>
+  <h2>Reproducibility</h2>
+  <p>Every mission starts from a fixed seed, so the same decisions give the same outcome on every play. The figures on this site are filled in from the game's code each time the site is built. The code is not public yet, so nobody else can verify that today.</p>
   <p>A longer account is given on the <a href="../game/">model page</a>, and the published figures are listed under <a href="../sources/">Sources</a>.</p>
 </section>
 </main>
