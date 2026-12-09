@@ -37,8 +37,8 @@
 <header class="pagehead">
   <div class="pagehead-text">
     <h1>How the model works</h1>
-    <p class="lead">You are the board of Zorggroep Cammelot, a made-up care group that runs De Brink GP practice and Cammelot Hospital in a town of 5,000 people, about seventy of whom you see in the streets. Residents fall ill, wait at the GP, are sometimes referred, and wait again for the hospital, sometimes longer than the agreed limit.</p>
-    <p>To keep it playable, the game puts the Dutch care system into one town with one GP practice and one hospital. In the Netherlands the GP practice and the hospital are separate organisations with their own contracts with the insurers, each hires its own doctors, and a board does not pick single software tools. One board over both, buying the tools itself, is made up, so that you can steer both.</p>
+    <p class="lead">In Cammelot you are the board of Zorggroep Cammelot, a fictional care group that runs the GP practice De Brink and Cammelot Hospital in a town of 5,000 residents. Residents fall ill, wait for the GP, may be referred, and then wait for the hospital, sometimes longer than the agreed limit.</p>
+    <p>The model simplifies the Dutch care system to one town with one GP practice and one hospital. In the Netherlands these are separate organisations with their own contracts with the insurers, and a board does not select individual software tools. One board over both is a modelling choice, so that the player can steer the whole patient pathway.</p>
     <p><a class="button" href="../minister/">Play in your browser</a></p>
   </div>
   <figure class="shot wide"><span class="frame"><img src="../img/queue-strip.png" width="644" height="154" alt="The game's title card: five residents queue outside De Brink GP practice, with a red exclamation mark in a speech bubble by the door, next to the market." loading="lazy"></span><figcaption>The title card: a Monday morning queue at De Brink.</figcaption></figure>
@@ -47,7 +47,8 @@
 <nav class="toc" aria-label="On this page">
   <ul>
     <li><a href="../model/">Model card</a></li>
-    <li><a href="#board">The board</a></li>
+    <li><a href="#board">The board and its advisors</a></li>
+    <li><a href="#limit">The agreed limit</a></li>
     <li><a href="#ghost">Ghost Cammelot</a></li>
     <li><a href="#missions">The five missions</a></li>
     <li><a href="#where-the-numbers-come-from">Parameters and their sources</a></li>
@@ -56,68 +57,65 @@
 
 <section class="split" id="board">
   <div class="split-text">
-    <h2>You are the board</h2>
-    <p>Three advisors sit at the table, each with a card along the top of the screen showing the figures they watch.</p>
+    <h2>The board and its advisors</h2>
+    <p>Three advisors advise the board. Each has a card at the top of the screen with the figures they are responsible for.</p>
     <dl class="seats">
       <dt>Marieke, CEO</dt>
-      <dd>The budget, which comes from the care group's yearly contracts with the health insurers, and the trust of the insurer and the supervisory board.</dd>
+      <dd>The budget, which comes from the yearly contracts with the health insurers.</dd>
       <dt>Ruud, head of care</dt>
-      <dd>How many people waited too long for the hospital, for a first visit and for treatment, how many of them were urgent, the months they spent past the limit, the healthy years lost while waiting, and how tired the staff are.</dd>
-      <dt>Yara, IT</dt>
-      <dd>The record link, the outside suppliers linked into the town's computers, and the odds of a ransomware attack.</dd>
+      <dd>The number of patients who waited too long for the hospital, and the workload of the staff.</dd>
+      <dt>Yara, head of IT</dt>
+      <dd>The link between the GP's and the hospital's records, the suppliers connected to the systems, and the risk of a ransomware attack.</dd>
     </dl>
-    <p id="limit">Waiting too long means past the Treeknorm. It is the longest wait the Dutch care sector agreed on: 4 weeks for a first hospital visit, 7 for treatment. It is an agreed goal, not a medical limit, and the Netherlands is looking at different limits by how urgent the care is (see <a href="../sources/#waits">Sources</a>). The game calls it the agreed limit. It counts every wait that goes past it, over all 5,000 residents, so one person can count more than once. You see about seventy of them in the streets. The game also counts differently from the official figures. The NZa measures the wait for an outpatient visit as the time until the third free appointment, and the game counts each resident's own wait. Diagnostics, which have a limit of 4 weeks as well, are not modelled apart from the first visit.</p>
-    <p>Once a season, from the first summer on, the board meets. Each advisor brings one item, they often want different things, and you pick what the board does. Between meetings you hire GPs, specialists, nurses, doctor's assistants and IT staff, build practices and rooms, and buy tools: an AI scribe, a record link between the GP and the hospital and, once it is live, three AI agents (a triage agent, a scheduling agent and a care coordinator).</p>
-    <p>Between meetings someone comes to the board with a decision that cannot wait: a GP close to burning out, a Saturday clinic the hospital could run, the paper ringing about one resident, the insurers' budget running out before New Year, or staff who want to use their own chatbot while the checked tool waits. Each has two answers.</p>
-    <p>The game runs day by day. You can pause it, speed it up, or click any resident to see why they are waiting.</p>
+    <p>In a mission the board takes six or eight decisions. Where the mission allows it, you can also hire staff and buy tools. The game runs day by day; you can pause it, speed it up, or select a resident to see why they are waiting.</p>
+    <h3 id="limit">The agreed limit</h3>
+    <p>Waiting too long means longer than the Treeknorm, the maximum waiting time agreed in the Dutch care sector: 4 weeks for a first hospital visit and 7 weeks for treatment. It is an agreed target and not a medical limit, and the Netherlands is considering different limits by urgency (see <a href="../sources/#waits">Sources</a>). The game counts every wait that exceeds it, over all 5,000 residents, so one resident can count more than once. This differs from the official figures: the NZa measures the time until the third free appointment, and the game counts each resident's own wait.</p>
   </div>
-  <figure class="shot side"><span class="frame"><img src="../img/seat-care.png" width="400" height="451" alt="Ruud's panel in case 1: people who waited too long for the hospital, split into a first visit (over 4 weeks) and treatment (over 7 weeks), urgent patients who waited too long, months past the limit, healthy years lost while waiting, the GP wait, weeks to clear the hospital list, residents you see past the limit now and how the staff are, each with Ghost Cammelot's figure beside it and marked better or worse." loading="lazy"></span><figcaption>Ruud's panel in case 1. The people who waited too long come first, counted over all 5,000 residents, and each figure has Ghost Cammelot's beside it.</figcaption></figure>
+  <figure class="shot side"><span class="frame"><img src="../img/seat-care.png" width="400" height="451" alt="Ruud's panel: people who waited too long for the hospital, split into a first visit (over 4 weeks) and treatment (over 7 weeks), urgent patients who waited too long, months past the limit, healthy years lost while waiting, the GP wait, weeks to clear the hospital list, residents you see past the limit now and how the staff are, each with Ghost Cammelot's figure beside it and marked better or worse." loading="lazy"></span><figcaption>Ruud's panel. The people who waited too long come first, counted over all 5,000 residents, and each figure has Ghost Cammelot's beside it.</figcaption></figure>
 </section>
 
 <section class="split" id="ghost">
   <div class="split-text">
     <h2>Ghost Cammelot</h2>
-    <p>Next to your town runs Ghost Cammelot. It is the same town, started from the same random seed, with the same flu winters, outages and attacks on the same days. Nobody there hires anyone or buys anything. Most figures in the game have the ghost's figure beside them in grey, and overdue waiting is counted against the ghost.</p>
-    <p>Bad luck that hits both towns doesn't count against you, but chance inside the town still does. In the game's own check on 12 towns, buying the record link one day later moved a town's ten-year overdue waiting by up to 4 months, so the game calls a difference between two plans of under <span data-cal="oneTownNoise">10</span> months too close to call.</p>
-    <p>At the end of a game you can play the same town again, with the same people falling ill on the same days. The end screen lists your runs side by side, with what you bought first in each. Open a friend's link and their run sits in that table too.</p>
+    <p>Ghost Cammelot runs next to your town as the control. It starts from the same seed, with the same residents, the same flu season and the same outages and attacks on the same days, and nobody there hires or buys anything. Most figures in the game show its value next to yours in grey. Chance events that hit both towns therefore do not count against you.</p>
   </div>
-  <figure class="shot side full"><span class="frame"><img src="../img/ghost-tiles.png" width="532" height="336" alt="Four figures from the game's side panel, each with Ghost Cammelot's number beside it in grey: people in line at the GP, waiting for the hospital, sent back, and people who waited too long, counted over all 5,000 residents." loading="lazy"></span><figcaption>Four figures from the side panel in case 1, each with Ghost Cammelot's beside it in grey.</figcaption></figure>
+  <figure class="shot side full"><span class="frame"><img src="../img/ghost-tiles.png" width="532" height="336" alt="Four figures from the game's side panel, each with Ghost Cammelot's number beside it in grey: people in line at the GP, waiting for the hospital, sent back, and people who waited too long, counted over all 5,000 residents." loading="lazy"></span><figcaption>Four figures from the side panel, each with Ghost Cammelot's beside it in grey.</figcaption></figure>
 </section>
 
 <section class="prose" id="missions">
   <h2>The five missions</h2>
-  <p>In December 2026 the game has five missions, each built on a news item from Dutch care between 2024 and 2026. A mission is a town with its own starting situation and its own goal, such as keeping every clinic open through the winter or getting through six weeks without the practice software. It has six or eight decisions of its own, takes four to seven minutes and ends with a score out of 100. On each decision the three advisors disagree, and the player can look at the town before answering. The goal is a short list of figures, for example the average wait for a GP, and that list is shown on the front page, on every decision and on the result, with each answer stating what it does to those figures. What happened in the real news and what the game made of it are kept apart: each mission opens with a front page that says which is which, and the <a href="../sources/#missions">Sources</a> page lists the report behind each one.</p>
+  <p>The game has five missions, each starting from an actual event in Dutch care between 2024 and 2026. A mission gives the town a starting situation and four or five targets, covers one year and takes four to seven minutes. The actual event and the game's version of it are kept apart: each mission opens with a newspaper page that states which is which, and the source is listed under <a href="../sources/#missions">Sources</a>.</p>
 </section>
 
 <section class="split" id="where-the-numbers-come-from">
   <div class="split-text">
   <h2>Parameters and their sources</h2>
-  <p>Every tuning number in the game carries one of three tags in the code:</p>
+  <p>Every parameter in the game carries one of three tags in the code:</p>
   <dl class="facts">
     <dt><span class="chip src">Sourced</span></dt>
-    <dd>Taken from a named source, such as the Treeknorm as the NZa publishes it, or the CBS life table.</dd>
+    <dd>Taken from a named source, e.g. the Treeknorm as published by the NZa, or the CBS life table.</dd>
     <dt><span class="chip cal">Calibrated</span></dt>
-    <dd>Worked out by me from a real figure, for example a survey band or a pay scale, then scaled to one town.</dd>
+    <dd>Derived by me from a published figure, e.g. a survey result or a pay scale, and scaled to one town.</dd>
     <dt><span class="chip ill">Illustrative</span></dt>
-    <dd>Picked by me for play, with no source behind it.</dd>
+    <dd>My own choice, without a source.</dd>
   </dl>
-  <p>Of the 266 tuning numbers in the game today, 14 are sourced, 10 calibrated and 242 illustrative. Most of what makes it playable is mine: prices, how fast people get worse while they wait, the odds of an attack, the targets of the missions. The people rest on real tables: ages from CBS for 1 January 2026, chronic conditions by age from GP records (Nivel, published by CBS), and the Treeknorm as the NZa publishes it: 4 weeks for a first visit, 7 weeks for treatment. In the game, the <strong>?</strong> button opens a list of every number with a badge: verified (read at the source), secondary (read in someone else's summary) or assumption (mine). The published figures are listed with links under <a href="../sources/">Sources</a>.</p>
-  <p>For example, GPs in Cammelot spend 30% of their time on paperwork (calibrated): in a 2023 LHV survey of 2,296 GPs the most common answer was 21 to 30%. The AI scribe brings that to 25% (calibrated), from a randomised trial in NEJM AI in 2025 that found about 22 minutes a day less on notes. A second trial found less.</p>
+  <p>Of the 266 parameters in the game today, 14 are sourced, 10 calibrated and 242 illustrative. Most of what makes the game playable is my own choice: prices, how fast patients deteriorate while they wait, the risk of an attack, the targets of the missions. The population follows published tables: ages from CBS for 1 January 2026, chronic conditions by age from GP records (Nivel, published by CBS), and the Treeknorm as the NZa publishes it: 4 weeks for a first visit, 7 weeks for treatment. In the game, the <strong>?</strong> button opens a list of every parameter with a label: verified (read at the source), secondary (read in someone else's summary) or assumption (my own). The published figures are listed with links under <a href="../sources/">Sources</a>.</p>
+  <p>For example, GPs in Cammelot spend 30% of their time on administration (calibrated): in a 2023 LHV survey of 2,296 GPs the most common answer was 21 to 30%. The AI scribe brings that to 25% (calibrated), from a randomised trial in NEJM AI in 2025 that found about 22 minutes a day less on notes. A second trial found less.</p>
 
   </div>
   <figure class="chartfig side">
     <svg class="chart params" viewBox="-4 0 568 90" role="img" aria-labelledby="chart-params-t"><title id="chart-params-t">266 tuning numbers: 14 sourced, 10 calibrated, 242 illustrative</title><rect class="t-sourced" x="0" y="8" width="29" height="34"/><rect class="t-calibrated" x="29" y="8" width="21" height="34"/><rect class="t-illustrative" x="50" y="8" width="509" height="34"/><g class="lg t-sourced"><rect x="0" y="62" width="16" height="16"/><text x="24" y="76">14 Sourced</text></g><g class="lg t-calibrated"><rect x="190" y="62" width="16" height="16"/><text x="214" y="76">10 Calibrated</text></g><g class="lg t-illustrative"><rect x="380" y="62" width="16" height="16"/><text x="404" y="76">242 Illustrative</text></g></svg>
-    <figcaption>The game's 266 tuning numbers by tag, counted from its code at every build of this site.</figcaption>
+    <figcaption>The game's 266 parameters by tag, counted from its code at every build of this site.</figcaption>
   </figure>
 </section>
 <section class="prose">
-  <h3 id="how-far">How close the town is to a real one</h3>
-  <p>Cammelot has 5,000 residents. The seventy or so you see in the streets are a sample you can follow; the score counts all 5,000. The town follows Dutch rates for ages (CBS), chronic conditions (Nivel's GP records), GP visits and referrals (Nivel) and natural deaths (the CBS life table). The game gives no estimate of deaths from waiting. The one study I could lean on is about delayed cancer treatment (Hanna et al., BMJ 2020, seven cancers), and it cannot be stretched to everyone on a hospital list. Prices, how much time the hospital has, and what the AI tools do are mine.</p>
+  <h3 id="how-far">Calibration of the town</h3>
+  <p>Cammelot has 5,000 residents. The seventy or so you see in the streets are a sample you can follow; the score counts all 5,000. The town follows Dutch rates for ages (CBS), chronic conditions (Nivel's GP records), GP visits and referrals (Nivel) and natural deaths (the CBS life table). The game gives no estimate of deaths from waiting. The one study I could lean on is about delayed cancer treatment (Hanna et al., BMJ 2020, seven cancers), and it cannot be stretched to everyone on a hospital list. Prices, the hospital's capacity and the effects of the AI tools are my own choices.</p>
   <p>When nobody does anything in the full waiting room, over ten years in three test towns, <span data-cal="afterDeaths">16</span> in 1,000 residents die each year. A Dutch town with the same ages would lose <span data-cal="afterTarget">15.6</span>. The GPs send <span data-cal="afterReferrals">386</span> referrals per 1,000 residents a year, against <span data-cal="afterReferralsTarget">368</span> at Nivel's rate for the same ages (323 for the Netherlands as a whole; this town is older). The game scores the Dutch measures: people who waited longer than the agreed limit, and months of overdue waiting, the time people spend waiting for the hospital past it. It shows healthy years lost while waiting beside them.</p>
 
-  <h3>What the game's AI tools are</h3>
-  <p>The scribe and the agents in the game are simple rules with error rates I picked for play. The game makes no calls to a language model.</p>
-  <p>None of the tools works at full strength on its first day. Staff start with about 30% of the effect and reach all of it after 120 days (illustrative; in a 2026 JAMA study only about a third of AI-scribe users used it for more than half their visits, see <a href="../sources/#scribes">Sources</a>). Training days get them there 60 days sooner, at a cost in money and staff time.</p>
+  <h3>The AI tools in the model</h3>
+  <p>The scribe and the agents in the game are simple rules with error rates that I chose myself. The game makes no calls to a language model.</p>
+  <p>No tool has its full effect on the first day. Adoption starts at about 30% of the effect and reaches all of it after 120 days (illustrative; in a 2026 JAMA study only about a third of AI-scribe users used it for more than half their visits, see <a href="../sources/#scribes">Sources</a>). Training days get them there 60 days sooner, at a cost in money and staff time.</p>
   <p>The longer the triage agent is usually right, the less the GPs check it. It misses 2% of serious cases at the start, 2 points more each year nobody has protected time to check its calls, up to 10% (illustrative; studies of automation bias find that doctors often follow a confident wrong answer).</p>
   <p>The record link carries the GP files as they are. About 60% of them are complete when it goes live, and the GPs complete 10 points more a year, 15 more at a practice whose AI scribe is fully in use (all illustrative; I found no Dutch figure). The game assumes the specialist always opens the record.</p>
 </section>
