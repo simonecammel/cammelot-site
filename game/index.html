@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>How the model works · Cammelot</title>
-<meta name="description" content="How the Cammelot game works: you are the board of a care group with three advisors, four cases, five missions and Ghost Cammelot as the yardstick. What the AI tools did in 60 simulated towns, and where the game's numbers come from.">
+<meta name="description" content="How the Cammelot game works: you are the board of a care group with three advisors, five missions and Ghost Cammelot as the control, and where the game's numbers come from.">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cammelot">
 <meta property="og:title" content="How the model works · Cammelot">
-<meta property="og:description" content="How the Cammelot game works: you are the board of a care group with three advisors, four cases, five missions and Ghost Cammelot as the yardstick. What the AI tools did in 60 simulated towns, and where the game's numbers come from.">
+<meta property="og:description" content="How the Cammelot game works: you are the board of a care group with three advisors, five missions and Ghost Cammelot as the control, and where the game's numbers come from.">
 <meta property="og:url" content="https://cammelot.org/game/">
 <meta property="og:image" content="https://cammelot.org/img/og-game.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="How the model works · Cammelot: a pixel-art picture of Cammelot with the page title">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How the model works · Cammelot">
-<meta name="twitter:description" content="How the Cammelot game works: you are the board of a care group with three advisors, four cases, five missions and Ghost Cammelot as the yardstick. What the AI tools did in 60 simulated towns, and where the game's numbers come from.">
+<meta name="twitter:description" content="How the Cammelot game works: you are the board of a care group with three advisors, five missions and Ghost Cammelot as the control, and where the game's numbers come from.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -49,8 +49,6 @@
     <li><a href="../model/">Model card</a></li>
     <li><a href="#board">The board</a></li>
     <li><a href="#ghost">Ghost Cammelot</a></li>
-    <li><a href="#ai-tools">AI tools in 60 towns</a></li>
-    <li><a href="#cases">The four cases</a></li>
     <li><a href="#missions">The five missions</a></li>
     <li><a href="#where-the-numbers-come-from">Where the numbers come from</a></li>
   </ul>
@@ -86,107 +84,9 @@
   <figure class="shot side full"><span class="frame"><img src="../img/ghost-tiles.png" width="532" height="336" alt="Four figures from the game's side panel, each with Ghost Cammelot's number beside it in grey: people in line at the GP, waiting for the hospital, sent back, and people who waited too long, counted over all 5,000 residents." loading="lazy"></span><figcaption>Four figures from the side panel in case 1, each with Ghost Cammelot's beside it in grey.</figcaption></figure>
 </section>
 
-<section class="split" id="ai-tools">
-  <div class="split-text">
-  <h2>What the AI tools did in 60 towns</h2>
-  <p>I played the town with the full waiting room sixty times, ten years each, with a few fixed plans, and counted how often a resident's wait for the hospital went past the agreed limit, over all 5,000 residents. One person can count more than once in ten years. As detail I counted the months spent on the list past the limit, the urgent patients among those waits, and the healthy years lost while waiting. The town follows Dutch rates for illness, referrals and deaths (see <a href="#how-far">how close the town is to a real one</a>), but the tools' effects are mine. The scheduling agent adds 30% to what the hospital can treat (the national capacity-planning model plan aims for 2% more productivity). The record link cuts the referrals that arrive without the GP's notes from 15 in 100 to 3 once every GP file in it is complete, and about 60 in 100 are on the day it goes live. Read the numbers as a comparison of plans in one town, not as what would happen in a real town.</p>
-  <p>With nothing done, <span data-drp="waitingRoom.nothing">12,105</span> waits went past the limit: <span data-drf="waitingRoom.nothing">11,753</span> for a first hospital visit (over 4 weeks) and <span data-drt="waitingRoom.nothing">352</span> for treatment (over 7 weeks), <span data-dru="waitingRoom.nothing">457</span> of them urgent. Together they spent <span data-dr="waitingRoom.nothing">6,667</span> months past the limit. An AI scribe on its own left <span data-drp="waitingRoom.scribe">12,124</span>, which is about the same; the difference is too small to call. In the game the record link alone brought it to <span data-drp="waitingRoom.record">6,109</span> (<span data-dr="waitingRoom.record">3,738</span> months past the limit), because referrals then reach the hospital with the GP's notes, and the record with the scheduling agent to <span data-drp="waitingRoom.sched">1,743</span> (<span data-dr="waitingRoom.sched">2,138</span> months, <span data-dru="waitingRoom.sched">60</span> urgent).</p>
-  <p>Healthy years lost while waiting are an estimate. Every month on the hospital list costs part of a year in full health, more for a worn hip than for a heart check-up, from my reading of an English study (Gibbs et al. 2024, see <a href="../sources/#people">Sources</a>). That study models a coronary bypass and a hip replacement only, and its authors say the loss does not grow in a straight line. A flat amount per month, for every condition, is my simplification, with each resident's wait tied to one of their conditions by my own rule. All waiting for the hospital counts, not only the part past the limit. With nothing done the town lost <span data-drq="mid.nothing">725</span> healthy years in ten years (<span data-drq="low.nothing">581</span> to <span data-drq="high.nothing">840</span> at the low and high rates), with the scribe <span data-drq="mid.scribe">735</span>, with the record link <span data-drq="mid.record">440</span> and with the record and the scheduling agent <span data-drq="mid.sched">155</span> (<span data-drq="low.sched">124</span> to <span data-drq="high.sched">180</span>). The game shows it next to Ghost Cammelot's: the number moves with the rates, and in the 60 towns the order of the plans was the same at the low and high rates.</p>
-  
-  <p>The triage agent on the record gives mixed results. It left <span data-drp="waitingRoom.recTriage">7,230</span> waits past the limit, more than the record alone, and <span data-drq="mid.recTriage">449</span> healthy years lost, about the same as the record alone. On months past the limit it left <span data-dr="waitingRoom.recTriage">3,551</span> on average, fewer than the record alone, but in 41 of the 60 towns it left more months, and a few towns where it helped a lot pull the average down. These counts include the people it wrongly tells "it's nothing". They wait at home for 10 days before they go to the GP, so their clock starts 10 days before the GP's referral, as if the agent had sent them on the day it answered.</p>
-  <p>In these runs the hospital's list held the result back more than the GP's line, so the scheduling agent helped most. Protected time for the doctors cost more than it saved in this town, because with my settings the GPs rarely reach the point of dropping out. That says something about the settings and nothing about Dutch practice: in Nivel's survey of 2024, 65% of practices said a colleague's illness was at once a big problem, and 25% that sick leave was high because of the workload (see <a href="../sources/#gp">Sources</a>). Each of the three plans here that built the record link left fewer waits past the limit than doing nothing.</p>
-  <details class="sens">
-    <summary>With weaker effects</summary>
-  <p>I also played the same 60 towns with weaker effects. With the scheduling agent adding 10% instead of 30%, the record and the agent left <span data-drs="sched10.sched">3,111</span> months, still fewer than the record alone (<span data-drs="sched10.record">3,738</span>); at the model plan's 2% it left <span data-drs="sched2.sched">4,897</span>, more than the record alone. Adding protected time for the doctors gave <span data-drs="sched10.schedProt">3,847</span> at 10% and <span data-drs="sched2.schedProt">6,277</span> at 2%. Buying everything at once left <span data-drs="sched10.everything">4,480</span> at 10% and <span data-drs="sched2.everything">5,613</span> at 2%, against <span data-dr="waitingRoom.nothing">6,667</span> with nothing done. If the record only cuts missing notes to 10 in 100, the record alone left <span data-drs="lost10.record">5,907</span>, not far from doing nothing, and the record with the triage agent <span data-drs="lost10.recTriage">5,408</span>. In every one of these the AI scribe on its own changed almost nothing.</p>
-  
-  </details>
-  <p>The model assumes that an agent reads a referral correctly and does not test that. Even an agent that reads every letter correctly can make waits longer if the hospital behind it cannot treat people any faster.</p>
-  </div>
-<figure class="chartfig side sticky">
-  <svg class="chart" id="chart-doneright" viewBox="0 0 440 188" role="img" aria-labelledby="chart-doneright-t"><title id="chart-doneright-t">Waits for the hospital that went past the agreed limit in ten years, among 5,000 residents, mean of 60 simulated towns, per plan</title><g class="ghost"><text class="lbl" x="190" y="25" text-anchor="end">Nothing done</text><rect x="200" y="10" width="190" height="20"/><text class="val" x="398" y="26">12105</text></g><g class="bar"><text class="lbl" x="190" y="61" text-anchor="end">AI scribe only</text><rect x="200" y="46" width="190" height="20"/><text class="val" x="398" y="62">12124</text></g><g class="bar"><text class="lbl" x="190" y="97" text-anchor="end">Record link only</text><rect x="200" y="82" width="96" height="20"/><text class="val" x="304" y="98">6109</text></g><g class="bar"><text class="lbl" x="190" y="133" text-anchor="end">Record + triage agent</text><rect x="200" y="118" width="113" height="20"/><text class="val" x="321" y="134">7230</text></g><g class="good"><text class="lbl" x="190" y="169" text-anchor="end">Record + scheduling agent</text><rect x="200" y="154" width="27" height="20"/><text class="val" x="235" y="170">1743</text></g></svg>
-  <figcaption><a class="chip sim" href="#where-the-numbers-come-from">Simulated</a> Waits for the hospital that went past the agreed limit in ten years, among all 5,000 residents, mean of 60 towns with the full waiting room. Grey: Ghost Cammelot's plan, nothing done.</figcaption>
-</figure>
-</section>
-
-<section id="cases">
-  <h2 class="sect">The four cases</h2>
-  <p class="intro">Each case is one town with three stars to earn, and the targets are mine. The game's tests play each case in a set of test towns with a few fixed plans, to check that it shows what it is meant to.</p>
-
-  <article class="case">
-    <div class="case-main">
-      <p class="kicker">Case 1 · one year</p>
-      <h3>The scribe</h3>
-      <p>De Brink can't keep up. One of its two GPs is back from sick leave for a day or so a week until autumn, and people wait about a week to see a GP. Ruud, your head of care, wants a third GP at De Brink. Yara from IT would rather try an AI scribe there first: it writes the notes during the consult, so the GPs have more time for patients. Marieke points at the hospital list, where many of the people treated have waited longer than the agreed 4 weeks, and asks for a third specialist. A GP costs about €140k a year, a specialist about €220k, the scribe €5k and €3k a year for each GP. You have one year.</p>
-      <ul class="stars">
-        <li>People wait less than 2 days for a GP, on average over the year.</li>
-        <li>Over the year, at most 4 in 10 as many people wait too long for the hospital as in Ghost Cammelot, the same town where nobody changes anything. Too long means past the agreed limit: 4 weeks for a first hospital visit, 7 weeks for treatment.</li>
-        <li>The GP star and the hospital star both, with at least €250k left in the budget.</li>
-      </ul>
-      <details>
-        <summary>What the tests show</summary>
-        <p>A shorter line at the GP sends more people on to the hospital. In the test towns, one extra GP clears De Brink's line and does not earn the hospital star. One extra specialist does the reverse. The scribe on its own shortens De Brink's line, but not enough for a star. A GP and a specialist together earn all three in most towns.</p>
-      </details>
-    </div>
-    <figure class="shot side"><span class="frame"><img src="../img/case-end.png" width="720" height="412" alt="The end card of case 1 after hiring a GP only. The top line says the GPs saw more people and referred more of them, and the hospital could not treat more. Under it, three tiles compare the town with Ghost Cammelot: the wait for the GP is days shorter, more people waited too long for the hospital, and there is less money left." loading="lazy"></span><figcaption>The end card of case 1 after hiring a GP only: a shorter wait for the GP, but more people waited too long for the hospital than in Ghost Cammelot. Further down are the stars and a table that replays the town with one change at a time.</figcaption></figure>
-  </article>
-
-  <article class="case">
-    <div class="case-main">
-      <p class="kicker">Case 2 · three years</p>
-      <h3>The record link</h3>
-      <p>De Brink can't keep up, because one of its two GPs is back from sick leave for only a day or so a week until autumn. Yara from IT wants a triage agent at De Brink. The agent reads people's history from a record link, and Cammelot doesn't have one yet. Her team builds it between their other work, about five months of it, and it can only go live with a release of the hospital system, which in Cammelot comes twice a year. Anything else you buy for the hospital waits in the same IT queue. Paying for the record puts Zorggroep Cammelot in the red until the insurers' money comes on New Year, and each month in the red costs a little of their trust. You have three years.</p>
-      <ul class="stars">
-        <li>Over the three years, people spend at most 8 in 10 as many months on the hospital list past the agreed limit as in Ghost Cammelot. Too long means past the agreed limit: 4 weeks for a first hospital visit, 7 weeks for treatment.</li>
-        <li>Over the three years, at most 5 in 10 as many people wait too long for the hospital as in Ghost Cammelot.</li>
-        <li>Both of those, with the triage agent at work for at least a year and no agent mistake while the record link is down.</li>
-      </ul>
-      <details>
-        <summary>What the tests show</summary>
-        <p>A tool that writes into the hospital record can only go live in one of the hospital system's planned change windows, which the game calls releases. Cammelot has two a year; that is my rule for the game, and real hospitals differ.</p>
-        <p>The record on its own cuts the overdue waiting in most test towns, because referrals arrive with the GP's notes, and earns one star in about 6 in 10 of them, never all three: the hospital list stays late. The triage agent sends people on faster than the hospital can treat them. When the record goes down the agent guesses, and some of its guesses send serious cases home. A fallback protocol that stands the agents down during an outage, with an extra specialist in the second year, earns all three stars in most towns.</p>
-      </details>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="case-main">
-      <p class="kicker">Case 3 · two years</p>
-      <h3>The software company</h3>
-      <p>De Brink can't keep up, because one of its two GPs is back from sick leave for only a day or so a week until autumn. The company that makes De Brink's practice software has been hit by ransomware in two other regions. Yara from IT expects it to reach Cammelot early next year. Every tool you buy comes from another company with its own link into the computers. A scribe at the practice is set up by its own supplier in a few weeks; tools for the hospital wait in Yara's IT queue until her team has connected them. You have two years.</p>
-      <ul class="stars">
-        <li>People wait less than 2 days for a GP, on average over the two years.</li>
-        <li>Ransomware keeps computers in Cammelot locked for less than 30 days in all.</li>
-        <li>Both of those, with no more people waiting too long for the hospital than in Ghost Cammelot and at least €250k left in the budget.</li>
-      </ul>
-      <details>
-        <summary>What the tests show</summary>
-        <p>Tested offline backups keep the lock short in every test town, but De Brink's line stays long. Tools at the GP practice, such as the scribe, go live within weeks. Tools that work inside the hospital's systems wait in the hospital's IT queue for its checks and its next release. Each new tool adds a supplier with a way in, and in some towns a second attack comes in through one of them.</p>
-      </details>
-    </div>
-    <figure class="shot wide"><span class="frame"><img src="../img/xray.png" width="920" height="418" alt="The X-ray view in case 3: the town darkened, with the GP system, hospital record, scheduler and treatment drawn as boxes, letters from the GP to the hospital taking 4 days with two sent back this year, and a legend with the ransomware odds marked as a made-up game figure." loading="lazy"></span><figcaption>The X-ray in case 3 draws the town's systems over the map. Click a practice's letter line to open one of its referrals field by field: who it is for, the question for the specialist, whether the GP's notes will reach the hospital, and where it is now.</figcaption></figure>
-  </article>
-
-  <article class="case">
-    <div class="case-main">
-      <p class="kicker">Case 4 · three years</p>
-      <h3>The review desk</h3>
-      <p>Each season suppliers bring Cammelot Hospital new tools: a document sorter, clinic letter drafts, appointment reminders, the agents De Brink has read about. Coding agents make them quick to write. Every one still waits for Yara's IT team to link it, then for the privacy officer, the security officer and the clinical lead, who have a day a week or less for this, and for the staff who test it. The company behind the hospital record sells some of the same tools as its own modules. Those need about half the IT work, cost more each year, get dearer when the contract is renewed in year 3 and stop when that company is down. Yara would also like part of her team's time for a copy of the patient data that the hospital owns itself, so that tools which only read it need less IT work later. There are no doctors to hire in this case, and you have three years.</p>
-      <ul class="stars">
-        <li>Over the three years, at most 8 in 10 as many people wait too long for the hospital as in Ghost Cammelot, the same town where nobody buys anything. Too long means past the agreed limit: 4 weeks for a first hospital visit, 7 weeks for treatment.</li>
-        <li>At least 6 new tools working for patients on the last day, and the tools that go live in year 3 take 200 days or less on average from purchase.</li>
-        <li>Both of those, and no problem the reviewers missed reaches a patient.</li>
-      </ul>
-      <details>
-        <summary>What the tests show</summary>
-        <p>In the test towns the tools wait longest for the one IT officer who links them, and much less for the three reviewers. Buying a few tools with care, and having the GP pass on the patient's story when referring, does best of the plans I tried, and even that earns all three stars in only a small share of towns. Giving part of the IT officer's time to a copy of the patient data that the hospital owns itself did not pay off at this town's size, with this many tools. In my rough count it starts to pay off at about thirty small tools that only read the data.</p>
-      </details>
-    </div>
-  </article>
-</section>
-
 <section class="prose" id="missions">
   <h2>The five missions</h2>
-  <p>In December 2026 the game has five missions, each built on a news item from Dutch care between 2024 and 2026. A mission is one of the four cases' towns with its own start and one goal of its own, such as keeping every clinic open through the winter or getting through six weeks without the practice software. It has six or eight decisions of its own, takes four to seven minutes and ends with a score out of 100. On each decision the three advisors disagree, and the player can look at the town before answering. The goal is a short list of figures, for example the average wait for a GP, and that list is shown on the front page, on every decision and on the result, with each answer stating what it does to those figures. What happened in the real news and what the game made of it are kept apart: each mission opens with a front page that says which is which, and the <a href="../sources/#missions">Sources</a> page lists the report behind each one.</p>
+  <p>In December 2026 the game has five missions, each built on a news item from Dutch care between 2024 and 2026. A mission is a town with its own starting situation and its own goal, such as keeping every clinic open through the winter or getting through six weeks without the practice software. It has six or eight decisions of its own, takes four to seven minutes and ends with a score out of 100. On each decision the three advisors disagree, and the player can look at the town before answering. The goal is a short list of figures, for example the average wait for a GP, and that list is shown on the front page, on every decision and on the result, with each answer stating what it does to those figures. What happened in the real news and what the game made of it are kept apart: each mission opens with a front page that says which is which, and the <a href="../sources/#missions">Sources</a> page lists the report behind each one.</p>
 </section>
 
 <section class="split" id="where-the-numbers-come-from">
@@ -201,7 +101,7 @@
     <dt><span class="chip ill">Illustrative</span></dt>
     <dd>Picked by me for play, with no source behind it.</dd>
   </dl>
-  <p>Of the 266 tuning numbers in the game today, 14 are sourced, 10 calibrated and 242 illustrative. Most of what makes it playable is mine: prices, how fast people get worse while they wait, the odds of an attack, the star targets. The people rest on real tables: ages from CBS for 1 January 2026, chronic conditions by age from GP records (Nivel, published by CBS), and the Treeknorm as the NZa publishes it: 4 weeks for a first visit, 7 weeks for treatment. In the game, the <strong>?</strong> button opens a list of every number with a badge: verified (read at the source), secondary (read in someone else's summary) or assumption (mine). The published figures are listed with links under <a href="../sources/">Sources</a>.</p>
+  <p>Of the 266 tuning numbers in the game today, 14 are sourced, 10 calibrated and 242 illustrative. Most of what makes it playable is mine: prices, how fast people get worse while they wait, the odds of an attack, the targets of the missions. The people rest on real tables: ages from CBS for 1 January 2026, chronic conditions by age from GP records (Nivel, published by CBS), and the Treeknorm as the NZa publishes it: 4 weeks for a first visit, 7 weeks for treatment. In the game, the <strong>?</strong> button opens a list of every number with a badge: verified (read at the source), secondary (read in someone else's summary) or assumption (mine). The published figures are listed with links under <a href="../sources/">Sources</a>.</p>
   <p>For example, GPs in Cammelot spend 30% of their time on paperwork (calibrated): in a 2023 LHV survey of 2,296 GPs the most common answer was 21 to 30%. The AI scribe brings that to 25% (calibrated), from a randomised trial in NEJM AI in 2025 that found about 22 minutes a day less on notes. A second trial found less.</p>
 
   </div>
